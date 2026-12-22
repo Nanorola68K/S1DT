@@ -1,0 +1,23 @@
+[02]
+name=SCD Goal
+art=../../artnem/Goal.nem
+mapasm=../../_maps/Goal.asm
+frame=0
+pal=0
+rememberstate=True
+[02] 
+name=SegaSonic The Arcade GO! Sign (Up Facing) 
+art=../../artnem/GoUp.nem 
+mapasm=../../_maps/GoUp.asm 
+frame=0 
+pal=0 
+rememberstate=True 
+[13]
+xmlfile=Common/FireballSpawner.xml
+[78]
+name=Caterkiller
+art=../../artnem/Enemy Caterkiller.nem
+mapasm=../../_maps/Caterkiller.asm
+frame=0
+pal=1
+rememberstate=True

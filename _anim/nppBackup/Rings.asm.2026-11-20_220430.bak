@@ -1,0 +1,10 @@
+; ---------------------------------------------------------------------------
+; Animation script - ring sparkle (rings themselves are animated with Sync2)
+; ---------------------------------------------------------------------------
+
+Ani_Ring:	dc.w .sparkle-Ani_Ring
+
+.sparkle:	dc.b 5
+		dc.b 6, 7, 8, 9
+		dc.b afRoutine
+		even

@@ -1,0 +1,6 @@
+dc = define constant
+dc.l Checksum ;define constant, long word being checksum 
+
+moveq.l	#$0,d0 ;d0 contains long word 00000000 through extension
+moveq.l #$1F5A9361,d0 ;d0 now contains 1F5A9361
+

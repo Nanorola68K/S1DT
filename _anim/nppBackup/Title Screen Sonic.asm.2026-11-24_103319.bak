@@ -1,0 +1,16 @@
+; ---------------------------------------------------------------------------
+; Animation script - Sonic on the title screen
+; ---------------------------------------------------------------------------
+
+Ani_TSon:	dc.w .titlesonic-Ani_TSon
+			dc.w .fingerwag-Ani_TSon
+
+.titlesonic:	dc.b 3 
+		dc.b $0, $1 
+		dc.b afChange, .fingerwag
+		dc.b afEnd
+		even
+.fingerwag: 
+		dc.b 5
+		dc.b $2, $3, $4
+		dc.b afBack, 3

@@ -1,0 +1,16 @@
+[02]
+name=Hammer Bro
+art=../../artnem/Enemy Hammer Bro.nem
+mapasm=../../_maps/Hammer Bro.asm
+frame=0
+pal=0
+rememberstate=True
+[13]
+xmlfile=Common/FireballSpawner.xml
+[78]
+name=Caterkiller
+art=../../artnem/Enemy Caterkiller.nem
+mapasm=../../_maps/Caterkiller.asm
+frame=0
+pal=1
+rememberstate=True

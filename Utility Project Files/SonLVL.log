@@ -1,0 +1,30 @@
+Operating system: Microsoft Windows NT 6.2.9200.0
+Opening INI file "C:\Users\User\Downloads\SIADW - Disasm\Utility Project Files\SonPLN.ini"...
+Game type is S1.
+Loading Foreground Emblem...
+Loading plane mappings from file "../tilemaps/Title Screen.eni", using compression Enigma...
+Loading palette file "../palette/Title Screen.bin"...
+Source: 0 Destination: 0 Length: 16
+Loading dummy tile data.
+Loading 8x8 tiles from file "../artnem/Title Screen Foreground.nem", using compression Nemesis...
+Load completed.
+System.ArgumentOutOfRangeException: Value of '1231' is not valid for 'Value'. 'Value' should be between 'minimum' and 'maximum'.
+Parameter name: Value
+   at System.Windows.Forms.ScrollBar.set_Value(Int32 value)
+   at SonicRetro.SonLVL.API.TileList.ScrollToSelected() in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:line 364
+   at SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:line 19
+   at SonicRetro.SonLVL.SonPLN.MainForm.removeDuplicateTilesToolStripButton_Click(Object sender, EventArgs e) in C:\Programs\SonLVL\SonPLN\MainForm.cs:line 2440
+   at System.Windows.Forms.ToolStripItem.RaiseEvent(Object key, EventArgs e)
+   at System.Windows.Forms.ToolStripButton.OnClick(EventArgs e)
+   at System.Windows.Forms.ToolStripItem.HandleClick(EventArgs e)
+   at System.Windows.Forms.ToolStripItem.HandleMouseUp(MouseEventArgs e)
+   at System.Windows.Forms.ToolStripItem.FireEventInteractive(EventArgs e, ToolStripItemEventType met)
+   at System.Windows.Forms.ToolStripItem.FireEvent(EventArgs e, ToolStripItemEventType met)
+   at System.Windows.Forms.ToolStrip.OnMouseUp(MouseEventArgs mea)
+   at System.Windows.Forms.Control.WmMouseUp(Message& m, MouseButtons button, Int32 clicks)
+   at System.Windows.Forms.Control.WndProc(Message& m)
+   at System.Windows.Forms.ScrollableControl.WndProc(Message& m)
+   at System.Windows.Forms.ToolStrip.WndProc(Message& m)
+   at System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
+   at System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
+   at System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
