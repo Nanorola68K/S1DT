@@ -2210,7 +2210,7 @@ PlayLevel:
 
 ; End of function GM_Title
 
-GM_CharSelect:       
+GM_CharSelect:          
 		; fade-out
 		clearRAM v_objspace			; clear object RAM
 		move.b  #bgm_Stop,d0			; set music to stop
@@ -2265,14 +2265,13 @@ GM_CharSelect:
 		moveq   #(16/2)-1,d0			; set to write 16 colors to CRAM
 .write_Pal:	move.l  (a0)+,(a1)+			; copy two colors
 		dbf     d0,.write_Pal			; repeat until all colors are in the buffer
-		
 		; fade-in
 		move.w  #bgm_SuperSonic,d0		; set bgm 
 		bsr.w   QueueSound2			; run music command
 		
 		move.w  #24*60,(v_generictimer).w	; run screen for a maximum of 3 seconds (3 times 60 frames per second)
 		bsr.w   PaletteFadeIn			; fade in palette (takes 22 frames, interrupts are re-enabled here as well)
-		MySplash_MainLoop:
+MySplash_MainLoop:
 		move.b  #2,(v_vblank_routine).w		; set V-blank routine to VBla_02 (update sound driver, read joypads, and decrement v_generictimer)
 		bsr.w   WaitForVBlank			; wait for V-blank
 		jsr	(ExecuteObjects).l		; load title screen objects
@@ -2282,6 +2281,10 @@ GM_CharSelect:
 		move.b  (v_jpadpress1).w,d0		; get Player 1 joypad presses
 		andi.b  #btnStart,d0			; check if Start button is pressed
 		beq.s   MySplash_MainLoop		; if not, loop screen indefinitely
+		
+		MPCM_play #dacSelectSonic.id 		; play "SONIC!" 
+		bsr.w	QueueSound2			; play it
+		move.w	#30,(v_generictimer).w		; set timeout to 30 frames
                 ; otherwise, exit screen
 
 MySplash_ExitScreen:

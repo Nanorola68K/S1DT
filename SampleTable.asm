@@ -43,6 +43,7 @@ dacDeathSpecial: dcSample	TYPE_PCM, 	SonicDeathSpecial,              22050, 		FL
 dacHurt: 	dcSample	TYPE_PCM, 	SonicHurt, 			22050, 		FLAGS_SFX 				; $A7
 dacSonic: 	dcSample 	TYPE_PCM, 	Sonic, 				22050, 		FLAGS_SFX 				; $A8
 dacSegaScreen: 	dcSample 	TYPE_PCM, 	SegaScreen, 			0, 		FLAGS_LOOP 				; $A9 
+dacSelectSonic: dcSample 	TYPE_PCM, 	SelectSonic, 			0, 		FLAGS_SFX 				; $AA 
                 dc.w    -1      ; end marker
 ; ---------------------------------------------------------------
                 incdac  	Kick, 		"sound/dac/kick.dpcm"
@@ -81,5 +82,6 @@ dacSegaScreen: 	dcSample 	TYPE_PCM, 	SegaScreen, 			0, 		FLAGS_LOOP 				; $A9
 		incdac 		SonicHurt,  	"sound/dac/SonicHurt.wav" 			; PCM SFX
 		incdac 		Sonic,      	"sound/dac/Sonic!.wav" 				; PCM SFX
 		incdac  	SegaVoice,  	"sound/dac/sega.wav"				; PCM SFX
+		incdac 		SelectSonic, 	"sound/dac/SelectSonic.wav" 			; PCM SFX 
 		incdac 		SegaScreen, 	"sound/dac/SegaIntro.wav" 			; PCM BGM 
 				even
