@@ -12,7 +12,7 @@ lhead:	macro plc1,lvlgfx,plc2,sixteen,twofivesix,music,pal
 ; * denotes unused data (these are loaded elsewhere)
 
 LevelHeaders:	;	1st PLC		level gfx*	2nd PLC		16x16 data	256x256 data	music*		palette
-		lhead	plcid_GHZ,	Nem_GHZ_2nd,	plcid_GHZ2,	Blk16_GHZ,	Blk256_GHZ,	bgm_GHZ,	palid_GHZ	; Green Hill
+		lhead	plcid_GHZ,	Nem_GHZ,	plcid_GHZ2,	Blk16_GHZ,	Blk256_GHZ,	bgm_GHZ,	palid_GHZ	; Green Hill
 		lhead	plcid_LZ,	Nem_LZ,		plcid_LZ2,	Blk16_LZ,	Blk256_LZ,	bgm_LZ,		palid_LZ	; Labyrinth
 		lhead	plcid_MZ,	Nem_MZ,		plcid_MZ2,	Blk16_MZ,	Blk256_MZ,	bgm_MZ,		palid_MZ	; Marble
 		lhead	plcid_SLZ,	Nem_SLZ,	plcid_SLZ2,	Blk16_SLZ,	Blk256_SLZ,	bgm_SLZ,	palid_SLZ	; Star Light
@@ -22,5 +22,5 @@ LevelHeaders:	;	1st PLC		level gfx*	2nd PLC		16x16 data	256x256 data	music*		pal
 		lhead	plcid_FMZ,	Nem_FMZ,	plcid_FMZ2,	Blk16_FMZ,	Blk256_FMZ,	bgm_FMZ,	palid_FMZ	; Fire Mountain
 		lhead	plcid_TSZ,	Nem_TSZ,	plcid_TSZ2,	Blk16_TSZ,	Blk256_TSZ,	bgm_TSZ,	palid_TSZ	; Tropical Sun 
 		zonewarning LevelHeaders,$10
-		lhead	0,		Nem_GHZ_2nd,	0,		Blk16_GHZ,	Blk256_GHZ,	bgm_SBZ,	palid_Ending	; Ending
+		lhead	0,		Nem_GHZ,	0,		Blk16_GHZ,	Blk256_GHZ,	bgm_SBZ,	palid_Ending	; Ending
 		even

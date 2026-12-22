@@ -1895,11 +1895,11 @@ Tit_LoadText:
 		bsr.w	LevelSizeLoad			; load level size (will use GHZ1's sizes)
 		bsr.w	DeformLayers			; initialize background deformation before fade-in (redundant here)
 		lea	(v_16x16).w,a1			; set target buffer for blocks mappings
-		lea	(Blk16_GHZ).l,a0		; load GHZ 16x16 blocks mappings
+		lea	(Blk16_Title).l,a0		; load GHZ 16x16 blocks mappings
 		move.w	#ArtTile_Level,d0		; set to target VRAM address $0000
 		bsr.w	EniDec				; decompress Enigma-compressed blocks mappings to buffer
 
-		lea	(Blk256_GHZ).l,a0		; load GHZ 256x256 mappings
+		lea	(Blk256_Title).l,a0		; load GHZ 256x256 mappings
 		lea	(v_256x256).l,a1		; set target buffer for chunks mappings
 		bsr.w	KosDec				; decompress Kosinski-compressed chunks mappings to buffer
 		
@@ -1931,7 +1931,7 @@ Tit_LoadText:
 	endif
 
 		locVRAM	ArtTile_Level*tile_size		; set target VRAM location for level patterns
-		lea	(Nem_GHZ_1st).l,a0		; load first half of GHZ patterns
+		lea	(Nem_Title).l,a0		; load first half of GHZ patterns
 		bsr.w	NemDec				; decompress Nemesis-compressed patterns directly to VRAM
 
 		moveq	#palid_Title,d0			; load title screen palette...
@@ -4788,11 +4788,16 @@ Nem_Squirrel:	binclude	"artnem/Animal Squirrel.nem"
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - primary patterns and block mappings
 ; ---------------------------------------------------------------------------
+Blk16_Title:	binclude	"map16/Title.eni"
+		even
+Nem_Title:	binclude	"artnem/8x8 - Title.nem"	; Title primary patterns
+		even
+Blk256_Title:	binclude	"map256/Title.kos"
+		even
+
 Blk16_GHZ:	binclude	"map16/GHZ.eni"
 		even
-Nem_GHZ_1st:	binclude	"artnem/8x8 - GHZ1.nem"	; GHZ primary patterns
-		even
-Nem_GHZ_2nd:	binclude	"artnem/8x8 - GHZ2.nem"	; GHZ secondary patterns
+Nem_GHZ:	binclude	"artnem/8x8 - GHZ.nem"	; GHZ primary patterns
 		even
 Blk256_GHZ:	binclude	"map256/GHZ.kos"
 		even
