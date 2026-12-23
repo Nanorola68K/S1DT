@@ -10171,44 +10171,44 @@ Mus95_FMZ_Jump06:
 
 ; DAC Data
 Mus95_FMZ_DAC:
-	dc.b	dKick, $18, dKick, $09, dSnare, $08, dKick, $10, dTomDry, $11, dSClap
-	dc.b	$21, dSnare, $19, dKick, dKick, $08, dSnare, dKick, $11, dTomDry, $10, dSClap
-	dc.b	$09, dKick, $10, dSnare, $19, dSnare, $08, dKick, $19, dKick, $01
+	dc.b	dPowerKick, $18, dPowerKick, $09, dPowerSnare, $08, dPowerKick, $10, dTomDry, $11, dClap
+	dc.b	$21, dPowerSnare, $19, dPowerKick, dPowerKick, $08, dPowerSnare, dPowerKick, $11, dTomDry, $10, dClap
+	dc.b	$09, dPowerKick, $10, dPowerSnare, $19, dPowerSnare, $08, dPowerKick, $19, dPowerKick, $01
 
 Mus95_FMZ_Jump00:
-	dc.b	nRst, $07, dSnare, $09, dKick, $10, dTomDry, $11, dSClap, $08, dKick, $11
-	dc.b	dSnare, $21, dKick, $19, dKick, $08, dSnare, dKick, $11, dTomDry, $10, dSClap
-	dc.b	$09, dKick, $10, dSnare, $08, dTomDry, $09, dSnare, $08, dSnare, dKick, $19
-	dc.b	dKick, $08, dSnare, $09, dKick, $10, dTomDry, $11, dSClap, $08, dKick, $10
-	dc.b	dSnare, $22, dKick, $18, dKick, $09, dSnare, $08, dKick, $11, dTomDry, $10
-	dc.b	dSClap, $08, dKick, $11, dSnare, $19, dSnare, $08, dKick, $19, dKick, $08
-	dc.b	dSnare, dKick, $11, dTomDry, $10, dSClap, $09, dKick, $10, dSnare, $21, dKick
-	dc.b	$19, dKick, $09, dSnare, $08, dKick, $10, dTomDry, $11, dSClap, $08, dKick
-	dc.b	$11, dSnare, $08, dTomDry, dSnare, $09, dSnare, $08, dKick, $19, dKick, $08
-	dc.b	dSnare, dKick, $11, dTomDry, $10, dSClap, $09, dKick, $10, dSnare, $21, dKick
-	dc.b	$19, dKick, $08, dSnare, $09, dKick, $10, dTomDry, $11, dSClap, $08, dKick
-	dc.b	$11, dSnare, $18, dSnare, $09, dKick, $18, dKick, $09, dSnare, $08, dKick
-	dc.b	$11, dTomDry, $10, dSClap, $08, dKick, $11, dSnare, $21, dKick, $19, dKick
-	dc.b	$08, dSnare, dKick, $11, dTomDry, dSClap, $08, dKick, $10, dSnare, $09, dTomDry
-	dc.b	$08, dSnare, dSnare, dKick, $19, dKick, $09, dSnare, $08, dKick, $10, dTomDry
-	dc.b	$11, dSClap, $08, dKick, $11, dSnare, $21, dKick, $19, dKick, $08, dSnare
-	dc.b	dKick, $11, dTomDry, $10, dSClap, $09, dKick, $10, dSnare, $19, dSnare, $08
-	dc.b	dKick, $19, dKick, $08, dSnare, $09, dKick, $10, dTomDry, $11, dSClap, $08
-	dc.b	dKick, $11, dSnare, $21, dKick, $19, dKick, $08, dSnare, dKick, $11, dTomDry
-	dc.b	$10, dSClap, $08, dKick, $11, dSnare, $08, dTomDry, $09, dSnare, $08, dSnare
-	dc.b	dKick, $19, dKick, $08, dSnare, $11, dKick, $21, dKick, $10, dSnare, $22
-	dc.b	dKick, $18, dKick, $09, dSnare, $10, dKick, $21, dKick, $11, dSnare, $19
-	dc.b	dSnare, $08, dKick, $19, dKick, $08, dSnare, $11, dKick, $21, dKick, $10
-	dc.b	dSnare, $21, dKick, $19, dKick, $08, dSnare, $11, dKick, $21, dKick, $11
-	dc.b	dSnare, $19, dSnare, $08, dKick, $19, dKick, $08, dSnare, $10, dKick, $22
-	dc.b	dKick, $10, dSnare, $21, dKick, $19, dKick, $08, dSnare, $11, dKick, $21
-	dc.b	dKick, $11, dSnare, $18, dSnare, $09, dKick, $18, dKick, $09, dSnare, $10
-	dc.b	dKick, $21, dKick, $11, dSnare, $21, dKick, $19, dKick, $08, dSnare, $11
-	dc.b	dKick, $21, dKick, $10, dSnare, $04, dSnare, $03, dSnare, $02, dSnare, $04
-	dc.b	dSnare, $0C, dSnare, $08, dKick, $19, dKick, $09, dSnare, $08, dKick, $10
-	dc.b	dTomDry, $11, dSClap, $21, dSnare, $19, dKick, dKick, $08, dSnare, dKick, $11
-	dc.b	dTomDry, $10, dSClap, $09, dKick, $10, dSnare, $19, dSnare, $08, dKick, $19
-	dc.b	dKick, $01
+	dc.b	nRst, $07, dPowerSnare, $09, dPowerKick, $10, dTomDry, $11, dClap, $08, dPowerKick, $11
+	dc.b	dPowerSnare, $21, dPowerKick, $19, dPowerKick, $08, dPowerSnare, dPowerKick, $11, dTomDry, $10, dClap
+	dc.b	$09, dPowerKick, $10, dPowerSnare, $08, dTomDry, $09, dPowerSnare, $08, dPowerSnare, dPowerKick, $19
+	dc.b	dPowerKick, $08, dPowerSnare, $09, dPowerKick, $10, dTomDry, $11, dClap, $08, dPowerKick, $10
+	dc.b	dPowerSnare, $22, dPowerKick, $18, dPowerKick, $09, dPowerSnare, $08, dPowerKick, $11, dTomDry, $10
+	dc.b	dClap, $08, dPowerKick, $11, dPowerSnare, $19, dPowerSnare, $08, dPowerKick, $19, dPowerKick, $08
+	dc.b	dPowerSnare, dPowerKick, $11, dTomDry, $10, dClap, $09, dPowerKick, $10, dPowerSnare, $21, dPowerKick
+	dc.b	$19, dPowerKick, $09, dPowerSnare, $08, dPowerKick, $10, dTomDry, $11, dClap, $08, dPowerKick
+	dc.b	$11, dPowerSnare, $08, dTomDry, dPowerSnare, $09, dPowerSnare, $08, dPowerKick, $19, dPowerKick, $08
+	dc.b	dPowerSnare, dPowerKick, $11, dTomDry, $10, dClap, $09, dPowerKick, $10, dPowerSnare, $21, dPowerKick
+	dc.b	$19, dPowerKick, $08, dPowerSnare, $09, dPowerKick, $10, dTomDry, $11, dClap, $08, dPowerKick
+	dc.b	$11, dPowerSnare, $18, dPowerSnare, $09, dPowerKick, $18, dPowerKick, $09, dPowerSnare, $08, dPowerKick
+	dc.b	$11, dTomDry, $10, dClap, $08, dPowerKick, $11, dPowerSnare, $21, dPowerKick, $19, dPowerKick
+	dc.b	$08, dPowerSnare, dPowerKick, $11, dTomDry, dClap, $08, dPowerKick, $10, dPowerSnare, $09, dTomDry
+	dc.b	$08, dPowerSnare, dPowerSnare, dPowerKick, $19, dPowerKick, $09, dPowerSnare, $08, dPowerKick, $10, dTomDry
+	dc.b	$11, dClap, $08, dPowerKick, $11, dPowerSnare, $21, dPowerKick, $19, dPowerKick, $08, dPowerSnare
+	dc.b	dPowerKick, $11, dTomDry, $10, dClap, $09, dPowerKick, $10, dPowerSnare, $19, dPowerSnare, $08
+	dc.b	dPowerKick, $19, dPowerKick, $08, dPowerSnare, $09, dPowerKick, $10, dTomDry, $11, dClap, $08
+	dc.b	dPowerKick, $11, dPowerSnare, $21, dPowerKick, $19, dPowerKick, $08, dPowerSnare, dPowerKick, $11, dTomDry
+	dc.b	$10, dClap, $08, dPowerKick, $11, dPowerSnare, $08, dTomDry, $09, dPowerSnare, $08, dPowerSnare
+	dc.b	dPowerKick, $19, dPowerKick, $08, dPowerSnare, $11, dPowerKick, $21, dPowerKick, $10, dPowerSnare, $22
+	dc.b	dPowerKick, $18, dPowerKick, $09, dPowerSnare, $10, dPowerKick, $21, dPowerKick, $11, dPowerSnare, $19
+	dc.b	dPowerSnare, $08, dPowerKick, $19, dPowerKick, $08, dPowerSnare, $11, dPowerKick, $21, dPowerKick, $10
+	dc.b	dPowerSnare, $21, dPowerKick, $19, dPowerKick, $08, dPowerSnare, $11, dPowerKick, $21, dPowerKick, $11
+	dc.b	dPowerSnare, $19, dPowerSnare, $08, dPowerKick, $19, dPowerKick, $08, dPowerSnare, $10, dPowerKick, $22
+	dc.b	dPowerKick, $10, dPowerSnare, $21, dPowerKick, $19, dPowerKick, $08, dPowerSnare, $11, dPowerKick, $21
+	dc.b	dPowerKick, $11, dPowerSnare, $18, dPowerSnare, $09, dPowerKick, $18, dPowerKick, $09, dPowerSnare, $10
+	dc.b	dPowerKick, $21, dPowerKick, $11, dPowerSnare, $21, dPowerKick, $19, dPowerKick, $08, dPowerSnare, $11
+	dc.b	dPowerKick, $21, dPowerKick, $10, dPowerSnare, $04, dPowerSnare, $03, dPowerSnare, $02, dPowerSnare, $04
+	dc.b	dPowerSnare, $0C, dPowerSnare, $08, dPowerKick, $19, dPowerKick, $09, dPowerSnare, $08, dPowerKick, $10
+	dc.b	dTomDry, $11, dClap, $21, dPowerSnare, $19, dPowerKick, dPowerKick, $08, dPowerSnare, dPowerKick, $11
+	dc.b	dTomDry, $10, dClap, $09, dPowerKick, $10, dPowerSnare, $19, dPowerSnare, $08, dPowerKick, $19
+	dc.b	dPowerKick, $01
 	smpsJump            Mus95_FMZ_Jump00
 
 Mus95_FMZ_Voices:

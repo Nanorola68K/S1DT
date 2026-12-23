@@ -65,7 +65,8 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": true
+            "expanded": true,
+            "config": {}
         },
         {
             "name": "Character Select",
@@ -192,7 +193,8 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false
+            "expanded": false,
+            "config": {}
         },
         {
             "format": "Sonic 1.js",
@@ -1009,28 +1011,28 @@
                     }
                 },
                 {
-                    "name": "Dust",
+                    "name": "Spindust",
                     "palettes": [
                         {
                             "path": "../palette/Sonic.bin",
                             "length": 1
                         }
                     ],
-                    "format": "Sonic 1.js",
+                    "format": "Sonic 2.js",
                     "art": {
-                        "path": "../artnem/Dust.nem",
-                        "compression": "Nemesis",
+                        "path": "../artunc/Spindust.unc",
+                        "compression": "Uncompressed",
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
                     },
                     "mappings": {
-                        "path": "../_maps/Dust.asm",
+                        "path": "../_maps/Spindust.asm",
                         "label": ""
                     },
                     "dplcs": {
-                        "enabled": false,
-                        "path": "../_maps/GoUp - Dynamic Gfx Script.asm",
+                        "enabled": true,
+                        "path": "../_maps/Spindust - Dynamic Gfx Script.asm",
                         "label": ""
                     },
                     "expanded": true,
@@ -1661,7 +1663,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "config": {}
         },
         {
@@ -1698,7 +1700,8 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false
+            "expanded": false,
+            "config": {}
         },
         {
             "name": "JZ",
@@ -1734,7 +1737,8 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false
+            "expanded": false,
+            "config": {}
         },
         {
             "name": "Boss Objects",

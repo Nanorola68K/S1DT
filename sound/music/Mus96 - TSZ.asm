@@ -4321,43 +4321,43 @@ Mus96_TSZ_Jump06:
 
 ; DAC Data
 Mus96_TSZ_DAC:
-	dc.b	 $87, $16, dSnare, $08, dKick, dSClap, $07, dSnare, $08, $84, $07
+	dc.b	 $87, $16, dSnare, $08, dKick, dClap, $07, dSnare, $08, $84, $07
 	dc.b	dKick, $08, $84, $0F, dSnare, $08, dKick, $07, $84, $08, dSnare, $0F
 	dc.b	dKick, $10
 
 Mus96_TSZ_Jump00:
-	dc.b	nRst, $06, dSnare, $08, dKick, dSClap, $07, dSnare, $08, $84, $07, dKick
+	dc.b	nRst, $06, dSnare, $08, dKick, dClap, $07, dSnare, $08, $84, $07, dKick
 	dc.b	$08, $84, $0F, dSnare, $08, dKick, $07, $84, $08, $86, $07, $86
-	dc.b	$08, dKick, $16, dSnare, $08, dKick, dSClap, $07, dSnare, $08, $84, $07
+	dc.b	$08, dKick, $16, dSnare, $08, dKick, dClap, $07, dSnare, $08, $84, $07
 	dc.b	dKick, $08, $84, $0F, dSnare, $08, dKick, $07, $84, $08, dSnare, $0F
-	dc.b	dKick, $16, dSnare, $08, dKick, dSClap, $07, dSnare, $08, $84, $07, dKick
+	dc.b	dKick, $16, dSnare, $08, dKick, dClap, $07, dSnare, $08, $84, $07, dKick
 	dc.b	$08, $84, $0F, dSnare, $08, dKick, $07, $84, $08, $86, $07, $86
-	dc.b	$08, dKick, $16, dSnare, $08, dKick, dSClap, $07, dSnare, $08, $84, $07
+	dc.b	$08, dKick, $16, dSnare, $08, dKick, dClap, $07, dSnare, $08, $84, $07
 	dc.b	dKick, $08, $84, $0F, dSnare, $08, dKick, $07, $84, $08, dSnare, $0F
-	dc.b	dKick, $16, dSnare, $08, dKick, dSClap, $07, dSnare, $08, $84, $07, dKick
+	dc.b	dKick, $16, dSnare, $08, dKick, dClap, $07, dSnare, $08, $84, $07, dKick
 	dc.b	$08, $84, $0F, dSnare, $08, dKick, $07, $84, $08, $86, $07, $86
-	dc.b	$08, dKick, $16, dSnare, $08, dKick, dSClap, $07, dSnare, $08, $84, $07
+	dc.b	$08, dKick, $16, dSnare, $08, dKick, dClap, $07, dSnare, $08, $84, $07
 	dc.b	dKick, $08, $84, $0F, dSnare, $08, dKick, $07, $84, $08, dSnare, $0F
-	dc.b	dKick, $17, dSnare, $07, dKick, $08, dSClap, $07, dSnare, $08, $84, $07
+	dc.b	dKick, $17, dSnare, $07, dKick, $08, dClap, $07, dSnare, $08, $84, $07
 	dc.b	dKick, $08, $84, $0F, dSnare, $08, dKick, $07, $84, $08, $86, $07
-	dc.b	$86, $08, dKick, $17, dSnare, $07, dKick, $08, dSClap, $07, dSnare, $08
+	dc.b	$86, $08, dKick, $17, dSnare, $07, dKick, $08, dClap, $07, dSnare, $08
 	dc.b	$84, $07, dKick, $08, $84, $0F, dSnare, $08, dKick, $07, $84, $08
-	dc.b	dSnare, $0F, dKick, $17, dSnare, $07, dKick, $08, dSClap, $07, dSnare, $08
+	dc.b	dSnare, $0F, dKick, $17, dSnare, $07, dKick, $08, dClap, $07, dSnare, $08
 	dc.b	$84, $07, dKick, $08, $84, $0F, dSnare, $08, dKick, $07, $84, $08
-	dc.b	$86, $07, $86, $08, dKick, $17, dSnare, $07, dKick, $08, dSClap, $07
+	dc.b	$86, $07, $86, $08, dKick, $17, dSnare, $07, dKick, $08, dClap, $07
 	dc.b	dSnare, $08, $84, $07, dKick, $08, $84, $0F, dSnare, $08, dKick, $07
-	dc.b	$84, $08, dSnare, $0F, dKick, $17, dSnare, $07, dKick, $08, dSClap, $07
+	dc.b	$84, $08, dSnare, $0F, dKick, $17, dSnare, $07, dKick, $08, dClap, $07
 	dc.b	dSnare, $08, $84, $07, dKick, $08, $84, $0F, dSnare, $08, dKick, $07
 	dc.b	$84, $08, $86, $07, $86, $08, dKick, $17, dSnare, $07, dKick, $08
-	dc.b	dSClap, $07, dSnare, $08, $84, $07, dKick, $08, $84, $0F, dSnare, $08
+	dc.b	dClap, $07, dSnare, $08, $84, $07, dKick, $08, $84, $0F, dSnare, $08
 	dc.b	dKick, $07, $84, $08, dSnare, $0F, dKick, $17, dSnare, $07, dKick, $08
-	dc.b	dSClap, $07, dSnare, $08, $84, $07, dKick, $08, $84, $0F, dSnare, $08
+	dc.b	dClap, $07, dSnare, $08, $84, $07, dKick, $08, $84, $0F, dSnare, $08
 	dc.b	dKick, $07, $84, $08, $86, $07, $86, $08, dKick, $17, dSnare, $07
-	dc.b	dKick, $08, dSClap, $07, dSnare, $08, $84, $07, dKick, $08, $84, $0F
+	dc.b	dKick, $08, dClap, $07, dSnare, $08, $84, $07, dKick, $08, $84, $0F
 	dc.b	dSnare, $08, dKick, $07, $84, $08, dSnare, $0F, dKick, $17, dSnare, $07
-	dc.b	dKick, $08, dSClap, $07, dSnare, $08, $84, $07, dKick, $08, $84, $0F
+	dc.b	dKick, $08, dClap, $07, dSnare, $08, $84, $07, dKick, $08, $84, $0F
 	dc.b	dSnare, $08, $86, $07, $86, $08, $86, $07, $86, $08, $87, $17
-	dc.b	dSnare, $07, dKick, $08, dSClap, $07, dSnare, $08, $84, $07, dKick, $08
+	dc.b	dSnare, $07, dKick, $08, dClap, $07, dSnare, $08, $84, $07, dKick, $08
 	dc.b	$84, $0F, dSnare, $08, dKick, $07, $84, $08, dSnare, $0F, nRst, $10
 	smpsJump            Mus96_TSZ_Jump00
 

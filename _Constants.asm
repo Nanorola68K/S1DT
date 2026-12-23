@@ -598,7 +598,7 @@ ArtTile_Lamppost:		equ $7A0
 ArtTile_Ring:			equ $7B2
 ArtTile_Lives_Counter:		equ $7D4
 ArtTile_Lives_Counter_Num:	equ ArtTile_Lives_Counter+9
-ArtTile_Dust: 			equ $4CC 
+ArtTile_SpindashDust: 		equ $4CC 
 
 ; Eggman
 ArtTile_Eggman:			equ $400

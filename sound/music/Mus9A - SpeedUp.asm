@@ -5660,29 +5660,29 @@ Mus9A_SpeedUp_PSG3:
 
 ; DAC Data
 Mus9A_SpeedUp_DAC:
-	dc.b	dNewKick, $0A, dNewKick, $0B, dNewSnare, $0F, dSClap, $06, dNewKick, $05, dSClap, dNewKick
-	dc.b	$0A, dNewSnare, $10, dSClap, $05, dNewKick, $0A, dNewKick, $0B, dNewSnare, $14, dNewKick
-	dc.b	$05, dSClap, $06, dNewKick, $0A, dNewSnare, dSClap, $06, dSClap, $05, dNewKick, $0A
-	dc.b	dNewKick, dNewSnare, $10, dSClap, $05, dNewKick, dSClap, dNewKick, $0B, dNewSnare, $0F, dSClap
-	dc.b	$05, dNewKick, $0B, dNewKick, $0A, dNewSnare, $15, dNewKick, $05, dSClap, dNewKick, $0B
-	dc.b	dNewSnare, $0A, dSClap, $05, dSClap, dNewKick, $0B, dNewKick, $0A, dNewSnare, $0F, dSClap
-	dc.b	$06, dNewKick, $05, dSClap, dNewKick, $0A, dNewSnare, $10, dSClap, $05, dNewKick, $0A
-	dc.b	dNewKick, $0B, dNewSnare, $14, dNewKick, $06, dSClap, $05, dNewKick, $0A, dNewSnare, dSClap
-	dc.b	$06, dSClap, $05, dNewKick, $0A, dNewKick, dNewSnare, $10, dSClap, $05, dNewKick, dSClap
-	dc.b	$06, dNewKick, $0A, dNewSnare, $0F, dSClap, $06, dNewKick, $0A, dNewKick, dNewSnare, $10
-	dc.b	dNewKick, $05, dNewSnare, dNewSnare, dNewKick, dNewKick, $06, dNewSnare, $02, dNewSnare, $03, dNewSnare
-	dc.b	$05, dSClap, dSClap, dNewKick, $0B, dNewKick, $0A, dNewSnare, $10, dSClap, $05, dNewKick
-	dc.b	dSClap, dNewKick, $0A, dNewSnare, $10, dSClap, $05, dNewKick, $0A, dNewKick, $0B, dNewSnare
-	dc.b	$14, dNewKick, $06, dSClap, $05, dNewKick, $0A, dNewSnare, $0B, dSClap, $05, dSClap
-	dc.b	dNewKick, $0A, dNewKick, $0B, dNewSnare, $0F, dSClap, $05, dNewKick, dSClap, $06, dNewKick
-	dc.b	$0A, dNewSnare, $0F, dSClap, $06, dNewKick, $0A, dNewKick, dNewSnare, $0B, dNewKick, $0A
-	dc.b	dNewSnare, dNewKick, $04, dNewKick, dNewKick, $03, dNewSnare, $0A, dNewKick, dNewKick, $0B, dNewKick
-	dc.b	$0A, dNewSnare, $10, dSClap, $05, dNewKick, dSClap, dNewKick, $0B, dNewSnare, $0F, dSClap
-	dc.b	$05, dNewKick, $0B, dNewKick, $0A, dNewSnare, $15, dNewKick, $05, dSClap, dNewKick, $0A
-	dc.b	dNewSnare, $0B, dSClap, $05, dSClap, dNewKick, $0A, dNewKick, $0B, dNewSnare, $0F, dSClap
-	dc.b	$05, dNewKick, $06, dSClap, $05, dNewKick, $0A, dNewSnare, $10, dSClap, $05, dNewKick
-	dc.b	$0A, dNewKick, dNewSnare, $0B, dNewKick, $05, dNewKick, dNewSnare, dNewSnare, dNewSnare, $06, dNewSnare
-	dc.b	$05, dNewSnare, dNewSnare, dNewSnare, dNewSnare, $06, nRst, $10
+	dc.b	dVirtuaKick, $0A, dVirtuaKick, $0B, dBattleSnare, $0F, dClap, $06, dVirtuaKick, $05, dClap, dVirtuaKick
+	dc.b	$0A, dBattleSnare, $10, dClap, $05, dVirtuaKick, $0A, dVirtuaKick, $0B, dBattleSnare, $14, dVirtuaKick
+	dc.b	$05, dClap, $06, dVirtuaKick, $0A, dBattleSnare, dClap, $06, dClap, $05, dVirtuaKick, $0A
+	dc.b	dVirtuaKick, dBattleSnare, $10, dClap, $05, dVirtuaKick, dClap, dVirtuaKick, $0B, dBattleSnare, $0F, dClap
+	dc.b	$05, dVirtuaKick, $0B, dVirtuaKick, $0A, dBattleSnare, $15, dVirtuaKick, $05, dClap, dVirtuaKick, $0B
+	dc.b	dBattleSnare, $0A, dClap, $05, dClap, dVirtuaKick, $0B, dVirtuaKick, $0A, dBattleSnare, $0F, dClap
+	dc.b	$06, dVirtuaKick, $05, dClap, dVirtuaKick, $0A, dBattleSnare, $10, dClap, $05, dVirtuaKick, $0A
+	dc.b	dVirtuaKick, $0B, dBattleSnare, $14, dVirtuaKick, $06, dClap, $05, dVirtuaKick, $0A, dBattleSnare, dClap
+	dc.b	$06, dClap, $05, dVirtuaKick, $0A, dVirtuaKick, dBattleSnare, $10, dClap, $05, dVirtuaKick, dClap
+	dc.b	$06, dVirtuaKick, $0A, dBattleSnare, $0F, dClap, $06, dVirtuaKick, $0A, dVirtuaKick, dBattleSnare, $10
+	dc.b	dVirtuaKick, $05, dBattleSnare, dBattleSnare, dVirtuaKick, dVirtuaKick, $06, dBattleSnare, $02, dBattleSnare, $03, dBattleSnare
+	dc.b	$05, dClap, dClap, dVirtuaKick, $0B, dVirtuaKick, $0A, dBattleSnare, $10, dClap, $05, dVirtuaKick
+	dc.b	dClap, dVirtuaKick, $0A, dBattleSnare, $10, dClap, $05, dVirtuaKick, $0A, dVirtuaKick, $0B, dBattleSnare
+	dc.b	$14, dVirtuaKick, $06, dClap, $05, dVirtuaKick, $0A, dBattleSnare, $0B, dClap, $05, dClap
+	dc.b	dVirtuaKick, $0A, dVirtuaKick, $0B, dBattleSnare, $0F, dClap, $05, dVirtuaKick, dClap, $06, dVirtuaKick
+	dc.b	$0A, dBattleSnare, $0F, dClap, $06, dVirtuaKick, $0A, dVirtuaKick, dBattleSnare, $0B, dVirtuaKick, $0A
+	dc.b	dBattleSnare, dVirtuaKick, $04, dVirtuaKick, dVirtuaKick, $03, dBattleSnare, $0A, dVirtuaKick, dVirtuaKick, $0B, dVirtuaKick
+	dc.b	$0A, dBattleSnare, $10, dClap, $05, dVirtuaKick, dClap, dVirtuaKick, $0B, dBattleSnare, $0F, dClap
+	dc.b	$05, dVirtuaKick, $0B, dVirtuaKick, $0A, dBattleSnare, $15, dVirtuaKick, $05, dClap, dVirtuaKick, $0A
+	dc.b	dBattleSnare, $0B, dClap, $05, dClap, dVirtuaKick, $0A, dVirtuaKick, $0B, dBattleSnare, $0F, dClap
+	dc.b	$05, dVirtuaKick, $06, dClap, $05, dVirtuaKick, $0A, dBattleSnare, $10, dClap, $05, dVirtuaKick
+	dc.b	$0A, dVirtuaKick, dBattleSnare, $0B, dVirtuaKick, $05, dVirtuaKick, dBattleSnare, dBattleSnare, dBattleSnare, $06, dBattleSnare
+	dc.b	$05, dBattleSnare, dBattleSnare, dBattleSnare, dBattleSnare, $06, nRst, $10
 	smpsStop
 
 Mus9A_SpeedUp_Voices:

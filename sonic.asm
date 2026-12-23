@@ -4359,7 +4359,7 @@ Art_LivesNums:	binclude "artunc/Lives Counter Numbers.unc" ; 8x8 pixel numbers o
 ; ===========================================================================
 ; >>> Debug Mode
 		include	"_incObj/DebugMode.asm"
-
+		include "_incObj/05 Spindash Dust.asm"
 
 ; ===========================================================================
 ; >>> Level definitions
