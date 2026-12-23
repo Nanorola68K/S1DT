@@ -5451,6 +5451,8 @@ SoundDriver:   include "s1.sounddriver.asm"
 
 	include	"ErrorHandler.asm"
 
+		include "_incObj/05 Spindash Dust.asm" 
+		even 
 ; ===========================================================================
 ; S3&K Deformation Routine 
 

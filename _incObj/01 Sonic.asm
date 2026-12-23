@@ -45,10 +45,7 @@ Sonic_Main:	; Routine 0
 		move.w	#son_maxspeed,(v_sonspeedmax).w		; set Sonic's top speed
 		move.w	#son_acceleration,(v_sonspeedacc).w	; set Sonic's acceleration
 		move.w	#son_deceleration,(v_sonspeeddec).w	; set Sonic's deceleration
-	
-
-
-
+		move.b	#id_SpindashDust,(v_spindust).w 	; load Obj08 Sonic's spindash dust/splash object at $FFFFD100
 ; ---------------------------------------------------------------------------
 
 ; Obj01_Control:
@@ -785,6 +782,12 @@ Sonic_MoveLeft:
 		bclr	#0,obStatus(a0)				; clear X-flip flag (Sonic is now facing right)
 		move.w	#sfx_Skid,d0				; set skidding sound
 		jsr	(QueueSound2).l				; play it
+		
+		cmpi.w	#12,(v_air).w
+		blo.s	.exit
+		; Create dust clouds.
+		move.b	#6,(v_spindust+obRoutine).w
+		move.b	#$15,(v_spindust+obFrame).w
 	
 	.exit:
 		rts	
@@ -844,10 +847,15 @@ Sonic_MoveRight:
 		bgt		.exit				; if not, don't play skidding animation/sound
 
 		move.b    #id_Stop,obAnim(a0) ; use "stopping" animation
-        bset    #0,obStatus(a0)
-        move.w    #sfx_Skid,d0
+		bset      #0,obStatus(a0)
+		move.w    #sfx_Skid,d0
 		jsr	(QueueSound2).l	   ; play stopping sound
 		
+		cmpi.w	#12,(v_air).w
+		blo.s	.exit
+		; Create dust clouds.
+		move.b	#6,(v_spindust+obRoutine).w
+		move.b	#$15,(v_spindust+obFrame).w
 	.exit:
 		rts	
 ; End of function Sonic_MoveRight

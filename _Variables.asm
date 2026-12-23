@@ -64,7 +64,7 @@ v_starsobj1:		equ	v_objspace+object_size*8	; object variable space for the invin
 v_starsobj2:		equ	v_objspace+object_size*9	; object variable space for the invincibility stars #2 ($40 bytes)
 v_starsobj3:		equ	v_objspace+object_size*10	; object variable space for the invincibility stars #3 ($40 bytes)
 v_starsobj4:		equ	v_objspace+object_size*11	; object variable space for the invincibility stars #4 ($40 bytes)
-
+v_spindust: 		equ	v_objspace+object_size*7	
 v_splash:		equ	v_objspace+object_size*12	; object variable space for the water splash ($40 bytes)
 v_sonicbubbles:		equ	v_objspace+object_size*13	; object variable space for the bubbles that come out of Sonic's mouth/drown countdown ($40 bytes)
 v_afterimage:	equ	v_objspace+object_size*14	; object variable space for Sonic's after image effect ($40 bytes) 

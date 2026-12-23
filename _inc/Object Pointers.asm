@@ -17,7 +17,7 @@ id_SonicPlayer:		objptr	SonicPlayer		; 01
 id_Goal:			objptr	Goal			; 02
 id_GoUp:			objptr	GoUp			; 03
 id_Flower:			objptr	Flower_FMZ		; 04
-id_Obj05:			objptr	NullObject		; 05
+id_SpindashDust: 	objptr  SpindashDust 		; 05
 id_AfterImage:		objptr	AfterImage		; 06
 id_Obj07:			objptr	NullObject		; 07
 id_Splash:			objptr	Splash			; 08
