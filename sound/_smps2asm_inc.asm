@@ -377,41 +377,48 @@ fTone_0D		rs.b	1
 dKick			rs.b	1  			; 81
 dSnare			rs.b	1  			; 82 
 dTimpani		rs.b	1  			; 83
-dSClap     		rs.b	1  			; 84
-dTL        		rs.b	1  			; 85
-dOHC       		rs.b	1  			; 86
-dMHC        		rs.b	1  			; 87
-dTechnoKick 		rs.b	1  			; 88
-dTechnoSnare 		rs.b	1  			; 89 
-dCK         		rs.b	1  			; 8A
-dOrchKick 		rs.b 	1  			; 8B  
-dOrchKickG  		rs.b    1  			; 8C 
-dOrchKickA 		rs.b    1  			; 8D 
-dOrchKickB  		rs.b    1  			; 8E  
-dJVKick     		rs.b    1  			; 8F 
-dJVSnare    		rs.b    1  			; 90   
-dCrashSnare 		rs.b 	1  			; 91 
-dKick990		rs.b 	1  			; 92
-dSnare990 		rs.b 	1  			; 93
-dHighestTom990 		rs.b 	1 			; 94
-dHighTom990 		rs.b 	1  			; 95
-dMidTom990 		rs.b 	1  			; 96
-dMidLowTom990 		rs.b 	1  			; 97
-dLowTom990 		rs.b 	1  			; 98
-dLowestTom990  		rs.b 	1  			; 99
-dSelect 		rs.b 	1  			; 9A
-dStart 			rs.b 	1  			; 9B
-dNewKick 		rs.b 	1  			; 9C 
-dNewSnare 		rs.b 	1  			; 9D 
-dTomDry 		rs.b 	1  			; 9E 
-dTomHigh 		rs.b 	1  			; 9F 
+dClap     		rs.b	1  			; 84
+dTechnoKick 		rs.b	1  			; 85
+dTechnoSnare 		rs.b	1  			; 86
+dOrchKick 		rs.b 	1  			; 87  
+dOrchKickG  		rs.b    1  			; 88 
+dOrchKickA 		rs.b    1  			; 89 
+dOrchKickB  		rs.b    1  			; 8A  
+dJVKick     		rs.b    1  			; 8B 
+dJVSnare    		rs.b    1  			; 8C   
+dCrashSnare 		rs.b 	1  			; 8D  
+dKick990		rs.b 	1  			; 8E 
+dSnare990 		rs.b 	1  			; 8F
+dHighestTom990 		rs.b 	1 			; 90
+dHighTom990 		rs.b 	1  			; 91
+dMidTom990 		rs.b 	1  			; 92
+dMidLowTom990 		rs.b 	1  			; 93
+dLowTom990 		rs.b 	1  			; 94
+dLowestTom990  		rs.b 	1  			; 95
+dSelect 		rs.b 	1  			; 96
+dStart 			rs.b 	1  			; 97
+dNewKick 		rs.b 	1  			; 98
+dNewSnare 		rs.b 	1  			; 99 
+dTomDry 		rs.b 	1  			; 9A
+dTomHigh 		rs.b 	1  			; 9B 
+dPowerKick 		rs.b 	1 			; 9C 
+dPowerSnare 		rs.b 	1 			; 9D
+dVirtuaKick 		rs.b 	1 			; 9E
+dBattleSnare 		rs.b 	1 			; 9F 
+dBattleSnareDouble 	rs.b 	1 			; A0 
+dVirtuaMidTom 		rs.b 	1 			; A1 
+dVirtuaLowTom 		rs.b 	1 			; A2
+dVirtuaCrash 		rs.b 	1 			; A3 
+dVirtuaKickCrash 	rs.b 	1 			; A4 
+dBattleSnareVirtuaCrashKick 	rs.b 	1  		; A5 
+dBattleClap 		rs.b 	1 			; A6 
 
 ; RSSET LINE ------------------------------------------------------------------- 
-			rsset	$A0 			; points to dHiTimpani 
-dHiTimpani		rs.b	1  		   	; A0 rsset line 
-dMidTimpani		rs.b	1  		   	; A1 
-dLowTimpani		rs.b	1		   	; A2  
-dVLowTimpani		rs.b	1  			; A3 
+			rsset	$A7 			; points to dHiTimpani 
+dHiTimpani		rs.b	1  		   	; A7 rsset line 
+dMidTimpani		rs.b	1  		   	; A8
+dLowTimpani		rs.b	1		   	; A9 
+dVLowTimpani		rs.b	1  			; AA
 
 ; END --------------------------------------------------------------------------
 
