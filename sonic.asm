@@ -4359,7 +4359,7 @@ Art_LivesNums:	binclude "artunc/Lives Counter Numbers.unc" ; 8x8 pixel numbers o
 ; ===========================================================================
 ; >>> Debug Mode
 		include	"_incObj/DebugMode.asm"
-
+		include "_incObj/05 Spindash Dust.asm"
 
 ; ===========================================================================
 ; >>> Level definitions
@@ -5451,8 +5451,6 @@ SoundDriver:   include "s1.sounddriver.asm"
 
 	include	"ErrorHandler.asm"
 
-		include "_incObj/05 Spindash Dust.asm" 
-		even 
 ; ===========================================================================
 ; S3&K Deformation Routine 
 

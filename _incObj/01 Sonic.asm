@@ -9,7 +9,7 @@ son_deceleration:	equ	$80				; Sonic's deceleration
 son_jumpspeed:		equ	$680				; Sonic's jump speed
 ; ---------------------------------------------------------------------------
   include    "_incObj\Sonic_PanCamera.asm"    ; write an include to extended pan camera 
-  include    "_incObj\05 Spindust.asm"
+
 ; Obj01:
 SonicPlayer:
 		tst.w	(v_debuguse).w				; is debug mode being used?
