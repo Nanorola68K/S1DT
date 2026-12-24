@@ -2266,7 +2266,7 @@ GM_CharSelect:
 .write_Pal:	move.l  (a0)+,(a1)+			; copy two colors
 		dbf     d0,.write_Pal			; repeat until all colors are in the buffer
 		; fade-in
-		move.w  #bgm_SuperSonic,d0		; set bgm 
+		move.w  #bgm_Competition,d0		; set bgm 
 		bsr.w   QueueSound2			; run music command
 		
 		move.w  #24*60,(v_generictimer).w	; run screen for a maximum of 3 seconds (3 times 60 frames per second)

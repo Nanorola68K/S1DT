@@ -333,6 +333,7 @@ bgm_SpeedUp:		equ ((ptr_mus9A-MusicIndex)/4)+bgm__First
 bgm_SuperSonic: 	equ ((ptr_mus9B-MusicIndex)/4)+bgm__First 
 bgm_SelectStart: 	equ ((ptr_mus9C-MusicIndex)/4)+bgm__First 
 bgm_Sega: 	equ ((ptr_mus9D-MusicIndex)/4)+bgm__First 
+bgm_Competition:	equ ((ptr_mus9E-MusicIndex)/4)+bgm__First 
 bgm__Last:	equ ((ptr_musend-MusicIndex-4)/4)+bgm__First
 
 ; Sound effects

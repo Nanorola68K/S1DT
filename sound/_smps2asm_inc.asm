@@ -412,13 +412,14 @@ dVirtuaCrash 		rs.b 	1 			; A3
 dVirtuaKickCrash 	rs.b 	1 			; A4 
 dBattleSnareVirtuaCrashKick 	rs.b 	1  		; A5 
 dBattleClap 		rs.b 	1 			; A6 
+dBattleSnareQuiet 	rs.b 	1 			; A7 
 
 ; RSSET LINE ------------------------------------------------------------------- 
-			rsset	$A7 			; points to dHiTimpani 
-dHiTimpani		rs.b	1  		   	; A7 rsset line 
-dMidTimpani		rs.b	1  		   	; A8
-dLowTimpani		rs.b	1		   	; A9 
-dVLowTimpani		rs.b	1  			; AA
+			rsset	$A8 			; points to dHiTimpani 
+dHiTimpani		rs.b	1  		   	; A8 rsset line 
+dMidTimpani		rs.b	1  		   	; A9
+dLowTimpani		rs.b	1		   	; AA 
+dVLowTimpani		rs.b	1  			; AB
 
 ; END --------------------------------------------------------------------------
 

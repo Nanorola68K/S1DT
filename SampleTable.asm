@@ -58,23 +58,24 @@ SampleTable:
 		dcSample 	TYPE_PCM, 	VirtuaKickCrash, 		25100 							; $A4 
 		dcSample 	TYPE_PCM, 	BattleSnareVirtuaCrashKick, 	25100 							; $A5 
 		dcSample 	TYPE_PCM, 	BattleClap, 			25100 							; $A6
+		dcSample 	TYPE_PCM, 	BattleSnareQuiet, 		25100 							; $A7 
 		
 ; Timpani Samples ------------------------------------------------------------------------------------------------------------------------------
 		
-                dcSample        TYPE_DPCM,      Timpani,        		9750                           			        ; $A7 ;rsset line 
-                dcSample        TYPE_DPCM,      Timpani,        		8750                            			; $A8
-                dcSample        TYPE_DPCM,      Timpani,       			7150                           			        ; $A9
-                dcSample        TYPE_DPCM,      Timpani,        		7000                           			        ; $AA
+                dcSample        TYPE_DPCM,      Timpani,        		9750                           			        ; $A8 ;rsset line 
+                dcSample        TYPE_DPCM,      Timpani,        		8750                            			; $A9
+                dcSample        TYPE_DPCM,      Timpani,       			7150                           			        ; $AA
+                dcSample        TYPE_DPCM,      Timpani,        		7000                           			        ; $AB
 		
 ; PCM SFX/BGM ----------------------------------------------------------------------------------------------------------------------------------
 		
-dacSega:        dcSample        TYPE_PCM,       SegaVoice,      		16000,          FLAGS_SFX       			; $AB (or just `dacSega.id`)
-dacDeath:     	dcSample	TYPE_PCM,       SonicDeath,    		        22050,          FLAGS_SFX 				; $AC
-dacDeathSpecial: dcSample	TYPE_PCM, 	SonicDeathSpecial,              22050, 		FLAGS_SFX 				; $AD
-dacHurt: 	dcSample	TYPE_PCM, 	SonicHurt, 			22050, 		FLAGS_SFX 				; $AE
-dacSonic: 	dcSample 	TYPE_PCM, 	Sonic, 				22050, 		FLAGS_SFX 				; $AF
-dacSegaScreen: 	dcSample 	TYPE_PCM, 	SegaScreen, 			0, 		FLAGS_LOOP 				; $B0
-dacSelectSonic: dcSample 	TYPE_PCM, 	SelectSonic, 			0, 		FLAGS_SFX 				; $B1
+dacSega:        dcSample        TYPE_PCM,       SegaVoice,      		16000,          FLAGS_SFX       			; $AC (or just `dacSega.id`)
+dacDeath:     	dcSample	TYPE_PCM,       SonicDeath,    		        22050,          FLAGS_SFX 				; $AD
+dacDeathSpecial: dcSample	TYPE_PCM, 	SonicDeathSpecial,              22050, 		FLAGS_SFX 				; $AE
+dacHurt: 	dcSample	TYPE_PCM, 	SonicHurt, 			22050, 		FLAGS_SFX 				; $AF
+dacSonic: 	dcSample 	TYPE_PCM, 	Sonic, 				22050, 		FLAGS_SFX 				; $B0
+dacSegaScreen: 	dcSample 	TYPE_PCM, 	SegaScreen, 			0, 		FLAGS_LOOP 				; $B1
+dacSelectSonic: dcSample 	TYPE_PCM, 	SelectSonic, 			0, 		FLAGS_SFX 				; $B2
                 dc.w    -1      ; end marker
 		
 ; ----------------------------------------------------------------------------------------------------------------------------------------------
@@ -128,6 +129,7 @@ dacSelectSonic: dcSample 	TYPE_PCM, 	SelectSonic, 			0, 		FLAGS_SFX 				; $B1
 		incdac 		VirtuaCrash, 	"sound/dac/VirtuaCrash.wav" 
 		incdac 		VirtuaKickCrash,		"sound/dac/VirtuaKickCrash.wav" 
 		incdac 		BattleSnareVirtuaCrashKick,	"sound/dac/BattleSnareVirtuaCrashKick.wav"
+		incdac 		BattleSnareQuiet, 		"sound/dac/BattleSnareQuiet.wav" 
 		
 		
 		incdac		SonicDeath, 	"sound/dac/SonicDeath.wav" 			; PCM SFX 
