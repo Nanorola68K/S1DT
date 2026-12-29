@@ -1735,7 +1735,7 @@ GM_SegaScreen:
 		move.w  #bgm_Sega,d0			; set emerald jingle
 		bsr.w   QueueSound2			; run music command
 		
-		move.w  #3*60,(v_generictimer).w	; run screen for a maximum of 3 seconds (3 times 60 frames per second)
+		move.w  #5*60,(v_generictimer).w	; run screen for a maximum of 3 seconds (3 times 60 frames per second)
 		bsr.w   PaletteFadeIn			; fade in palette (takes 22 frames, interrupts are re-enabled here as well)
 SegaScreen_MainLoop:
 		move.b  #2,(v_vblank_routine).w		; set V-blank routine to VBla_02 (update sound driver, read joypads, and decrement v_generictimer)
@@ -2281,9 +2281,6 @@ MySplash_MainLoop:
 		move.b  (v_jpadpress1).w,d0		; get Player 1 joypad presses
 		andi.b  #btnStart,d0			; check if Start button is pressed
 		beq.s   MySplash_MainLoop		; if not, loop screen indefinitely
-		
-		MPCM_play #dacSelectSonic.id 		; play "SONIC!" 
-		bsr.w	QueueSound2			; play it
 		move.w	#30,(v_generictimer).w		; set timeout to 30 frames
                 ; otherwise, exit screen
 
@@ -2690,9 +2687,9 @@ LevelMenuText:
 ; ---------------------------------------------------------------------------
 
 MusicList:
-		dc.b bgm_GHZ	; GHZ
-		dc.b bgm_LZ		; LZ
-		dc.b bgm_MZ		; MZ
+		dc.b bgm_PalmtreePanic	; GHZ
+		dc.b bgm_LZ	; LZ
+		dc.b bgm_MZ	; MZ
 		dc.b bgm_SLZ	; SLZ
 		dc.b bgm_SYZ	; SYZ
 		dc.b bgm_SBZ	; SBZ
@@ -4376,9 +4373,11 @@ Art_LivesNums:	binclude "artunc/Lives Counter Numbers.unc" ; 8x8 pixel numbers o
 ; ===========================================================================	
 ; Alternate Sega Screen 
 		include "_incObj/92 SegaSonic.asm" 	; sega screen sonic 
-		
-; ===========================================================================
 
+; ===========================================================================
+		include "_incObj/07 RockFMZ.asm" 
+		even 
+; ===========================================================================	
 ; ---------------------------------------------------------------------------
 ; >> END OF PRIMARY INCLUDES - Everything below this point is art includes <<
 ; ---------------------------------------------------------------------------
@@ -4461,6 +4460,15 @@ Nem_SegaSonic: 	binclude "artnem/SegaSonic.nem"
 		even 
 Map_SegaSonic: 	include	 "_maps/SegaSonic.asm" 
 		even 
+		
+; ---------------------------------------------------------------------------
+; Game Start 
+; ---------------------------------------------------------------------------
+Nem_GameStart: binclude "artnem/GameStart.nem" 
+Map_GameStart: include "_maps/GameStart.asm" 
+		even 
+		
+; ---------------------------------------------------------------------------
 ;----------------------------------------------------
 ; Compressed graphics - various
 ; ---------------------------------------------------------------------------
@@ -4684,6 +4692,17 @@ Nem_Girder:	binclude	"artnem/SBZ Crushing Girder.nem"
 		even
 
 ; ---------------------------------------------------------------------------
+; Compressed graphics - Fire Mountain Zone 
+; ---------------------------------------------------------------------------
+Nem_RockFMZ 	binclude 	"artnem/RockFMZ.nem" 
+		even 
+Map_RockFMZ 	include 	"_maps/RockFMZ.asm" 
+		even 
+Nem_Flower 	binclude 	"artnem/Flower.nem" 	; Fire Mountain Zone Flower 
+		even 
+Nem_GoUp 	binclude 	"artnem/GoUp.nem" 
+		even
+; ---------------------------------------------------------------------------
 ; Compressed graphics - enemies
 ; ---------------------------------------------------------------------------
 Nem_BallHog:	binclude	"artnem/Enemy Ball Hog.nem"
@@ -4744,12 +4763,8 @@ Nem_VSpring:	binclude	"artnem/Spring Vertical.nem"
 		even
 Nem_SignPost:	binclude	"artnem/Signpost.nem"	; end of level signpost
 		even
-Nem_Goal 		binclude 	"artnem/Goal.nem" 		; Sonic CD Goal 
+Nem_Goal 	binclude 	"artnem/Goal.nem" 		; Sonic CD Goal 
 		even 	
-Nem_GoUp 		binclude 	"artnem/GoUp.nem" 
-		even
-Nem_Flower 		binclude 	"artnem/Flower.nem" 	; Sonic CD Flower 
-		even 
 Nem_JZFlower 	binclude 	"artnem/JZFlower.nem" 
 		even 
 Nem_Lamp:	binclude	"artnem/Lamppost.nem"

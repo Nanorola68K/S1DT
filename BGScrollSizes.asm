@@ -8,11 +8,12 @@ BGScrollSize_GHZ:
 
 BGScrollSize_FMZ: 
 
-		dc.w	$20 ; cloud 1 
-		dc.w	$10 ; cloud 2 
-		dc.w	$10 ; cloud 3 
-		
-
+		dc.w	41	; cloud 1
+		dc.w	27	; cloud 2
+		dc.w	33	; cloud 3 
+		dc.w	61	; mountain 1
+		dc.w	81	; mountain 2
+		dc.w	$7FFF	; tree
 BGScrollSize_MZ:
 		dc.w	$200	; unused 2 chunks
 	rept	$A		; clouds

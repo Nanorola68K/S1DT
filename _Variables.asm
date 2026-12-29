@@ -45,7 +45,7 @@ v_selectbar: 		equ 	v_objspace+object_size*6	; object variable space for select 
 v_selecttext: 		equ 	v_objspace+object_size*7 	; object variable space for select screen text 
 v_selecttime: 		equ 	v_objspace+object_size*8 	; object variable space for select screen time
 ; sega screen: 
-v_segasonic: 		equ 	v_objspace+object_size*9  	; object variables space for sega screen sonic 
+v_segasonic: 		equ 	v_objspace+object_size*9  	; object variable space for sega screen sonic 
 ; Level objects
 v_player:		equ	v_objspace+object_size*0	; object variable space for Sonic ($40 bytes)
 v_hud:			equ	v_objspace+object_size*1	; object variable space for the HUD ($40 bytes)
@@ -55,6 +55,7 @@ v_ttlcardname:		equ	v_titlecard+object_size*0	; object variable space for the ti
 v_ttlcardzone:		equ	v_titlecard+object_size*1	; object variable space for the title card "ZONE" text ($40 bytes)
 v_ttlcardact:		equ	v_titlecard+object_size*2	; object variable space for the title card act text ($40 bytes)
 v_ttlcardoval:		equ	v_titlecard+object_size*3	; object variable space for the title card oval ($40 bytes)
+
 
 v_gameovertext1:	equ	v_objspace+object_size*2	; object variable space for the "GAME"/"TIME" in "GAME OVER"/"TIME OVER" text ($40 bytes)
 v_gameovertext2:	equ	v_objspace+object_size*3	; object variable space for the "OVER" in "GAME OVER"/"TIME OVER" text ($40 bytes)

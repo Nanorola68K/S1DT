@@ -74,8 +74,9 @@ dacDeath:     	dcSample	TYPE_PCM,       SonicDeath,    		        22050,         
 dacDeathSpecial: dcSample	TYPE_PCM, 	SonicDeathSpecial,              22050, 		FLAGS_SFX 				; $AE
 dacHurt: 	dcSample	TYPE_PCM, 	SonicHurt, 			22050, 		FLAGS_SFX 				; $AF
 dacSonic: 	dcSample 	TYPE_PCM, 	Sonic, 				22050, 		FLAGS_SFX 				; $B0
-dacSegaScreen: 	dcSample 	TYPE_PCM, 	SegaScreen, 			0, 		FLAGS_LOOP 				; $B1
+dacSegaScreen: 	dcSample 	TYPE_PCM_TURBO, SegaScreen, 			32000							; $B1
 dacSelectSonic: dcSample 	TYPE_PCM, 	SelectSonic, 			0, 		FLAGS_SFX 				; $B2
+dacPalmtreePanic: dcSample 	TYPE_PCM_TURBO, PalmtreePanic, 			32000, 		FLAGS_LOOP 				; $B3 
                 dc.w    -1      ; end marker
 		
 ; ----------------------------------------------------------------------------------------------------------------------------------------------
@@ -139,4 +140,5 @@ dacSelectSonic: dcSample 	TYPE_PCM, 	SelectSonic, 			0, 		FLAGS_SFX 				; $B2
 		incdac  	SegaVoice,  	"sound/dac/sega.wav"				; PCM SFX
 		incdac 		SelectSonic, 	"sound/dac/SelectSonic.wav" 			; PCM SFX 
 		incdac 		SegaScreen, 	"sound/dac/SegaIntro.wav" 			; PCM BGM 
+		incdac 		PalmtreePanic, 	"sound/dac/PPZ.wav" 				; PCM BGM 
 				even

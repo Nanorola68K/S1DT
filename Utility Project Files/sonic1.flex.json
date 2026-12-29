@@ -65,7 +65,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": true,
+            "expanded": false,
             "config": {}
         },
         {
@@ -195,35 +195,6 @@
             "isDirectory": true,
             "expanded": false,
             "config": {}
-        },
-        {
-            "format": "Sonic 1.js",
-            "name": "Explosions",
-            "palettes": [
-                {
-                    "path": "../palette/Sonic.bin",
-                    "length": 3
-                }
-            ],
-            "art": {
-                "path": "../artnem/Explosion.nem",
-                "compression": "Uncompressed",
-                "offset": 0,
-                "paletteLine": 0,
-                "extra": []
-            },
-            "mappings": {
-                "path": "../_maps/Explosions.asm",
-                "label": ""
-            },
-            "dplcs": {
-                "enabled": false,
-                "path": "",
-                "label": ""
-            },
-            "config": {
-                "mapMacros": true
-            }
         },
         {
             "name": "Mapless Objects",
@@ -920,6 +891,64 @@
         {
             "name": "Common",
             "children": [
+                {
+                    "format": "Sonic 1.js",
+                    "name": "Explosions",
+                    "palettes": [
+                        {
+                            "path": "../palette/Sonic.bin",
+                            "length": 3
+                        }
+                    ],
+                    "art": {
+                        "path": "../artnem/Explosion.nem",
+                        "compression": "Uncompressed",
+                        "offset": 0,
+                        "paletteLine": 0,
+                        "extra": []
+                    },
+                    "mappings": {
+                        "path": "../_maps/Explosions.asm",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": false,
+                        "path": "",
+                        "label": ""
+                    },
+                    "config": {
+                        "mapMacros": true
+                    }
+                },
+                {
+                    "format": "Sonic 1.js",
+                    "name": "Fire Mountain Zone Rock",
+                    "palettes": [
+                        {
+                            "path": "../palette/Fire Mountain Zone.bin",
+                            "length": 1
+                        }
+                    ],
+                    "art": {
+                        "path": "../artnem/RockFMZ.nem",
+                        "compression": "Nemesis",
+                        "offset": 0,
+                        "paletteLine": 0,
+                        "extra": []
+                    },
+                    "mappings": {
+                        "path": "../_maps/RockFMZ.asm",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": false,
+                        "path": "",
+                        "label": ""
+                    },
+                    "config": {
+                        "mapMacros": true
+                    }
+                },
                 {
                     "name": "Sonic",
                     "palettes": [

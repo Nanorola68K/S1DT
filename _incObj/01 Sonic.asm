@@ -68,7 +68,7 @@ Sonic_Control:    ; Routine 2
 ;	.unlockcontrols: 
 ;		move.b	d0,(f_lockctrl).w
 							; return
-	
+	bsr.w	Sonic_GHZIntro		; add this
         jsr   	 Sonic_PanCamera    ; 
         tst.w    (f_debugmode).w    ; is debug cheat enabled?
         beq.s    .nodebug    ; if not, branch
@@ -2573,3 +2573,25 @@ Sonic_LoadGfx:
 ; End of function Sonic_LoadGfx
 ; ===========================================================================
 
+; ---------------------------------------------------------------------------
+; GHZ intro 
+; ---------------------------------------------------------------------------
+Sonic_GHZIntro:
+		cmpi.w	#id_GHZ_act1,(v_zone).w	; Are we in green hill? 
+		bne.s 	.done 			; if not, stop 
+		tst.w	(f_demo).w 		; Are we in a demo 
+		bne.s 	.done 			; if so, stop (demo = 0) 
+		cmpi.b	#1,(v_timesec).w	; has one second passed? 
+		bhi.s	.done			; if > one second, stop 
+		beq.s	.unlock			; if = one second, unlock controls 
+		tst.b	(v_timemin).w		; Have we passed the first minute? 
+		bne.s	.done			; if so, branch 
+		
+		move.b 	#1,(f_lockctrl).w 	; lock controls 
+		move.w  #(btnR<<8),(v_jpadhold2).w ; make Sonic run to the right
+		move.w 	$600,obInertia(a0) 	; set speed 
+		bra.s 	.done 			; prevent fall 
+.unlock: 
+		move.b 	#0,(f_lockctrl).w 	; unlock controls 
+.done: 
+		rts 				; return 

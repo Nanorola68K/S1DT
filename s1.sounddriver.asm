@@ -37,7 +37,8 @@ PSG_Index:
 		dc.l PSG4, PSG5, PSG6
 		dc.l PSG7, PSG8, PSG9
 		dc.l PSGA, PSGB, PSGC 
-		dc.l PSGD, PSGE 
+		dc.l PSGD, PSGE, PSGF 
+		dc.l PSG10, PSG11 
 
 PSG1:		dc.b 0,0,0,1,1,1,2,2,2,3,3,3,4,4,4,5,5,5,6,6,6,7,$80 			; 01
 
@@ -59,6 +60,9 @@ PSG8:		dc.b 0,0,0,0,0,1,1,1,1,1,2,2,2,2,2,2,3,3,3,3,3,4,4,4,4,4,5,5,5		; 08
 
 PSG9:		dc.b 0,1,2,3,4,5,6,7,8,9,$A,$B,$C,$D,$E,$F,$80				; 09 
 
+
+; Competition Theme PSGS ----------------------------------------------------------------------
+
 PSGA:		dc.b 0,0,1,2,3,4,6,7,8,$F,$80 	; CLOSED HAT 				; 0A 
 	
 PSGB: 		dc.b 1,1,1,1,2,2,2,2,3,3,3,3,$80 ; OPEN HAT 				; 0B
@@ -77,7 +81,12 @@ PSGE: 		dc.b 1,1,1,1,1,1,1,1,1,1,1,1						; 0E
 		dc.b 5,5,5,5
 		dc.b 6,6,6
 		dc.b 7,7,$80 
-		; 80 envelope end marker 
+		
+;  Old Jungle Zone PSGS -----------------------------------------------------------------------------
+		   
+PSGF: 		dc.b 0,0,4,6,8,9,10,11,12,13,14,14,$80 					; 0F, closed hi hat 
+PSG10: 		dc.b 0,0,0,1,2,3,4,5,6,7,8,8,$80					; 10, open hi hat 
+PSG11: 		dc.b 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 				; 11, lead instrument 
 		even 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -143,6 +152,7 @@ ptr_mus9B: 	dc.l Music9B
 ptr_mus9C: 	dc.l Music9C 
 ptr_mus9D: 	dc.l Music9D 
 ptr_mus9E: 	dc.l Music9E 
+ptr_mus9F: 	dc.l Music9F 
 ptr_musend
 
 ; ===========================================================================
@@ -2678,6 +2688,8 @@ Music9C: 	include "sound/music/Mus9C - SelectStart.asm"
 Music9D: 	include "sound/music/Mus9D - Sega.asm" 
 		even 
 Music9E: 	include "sound/music/Mus9E - Competition.asm" 
+		even 
+Music9F: 	include "sound/music/Mus9F - Palmtree Panic.asm" 
 		even 
 ; ---------------------------------------------------------------------------
 ; Sound effect pointers

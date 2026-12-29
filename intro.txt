@@ -1,0 +1,21 @@
+Sonic_GHZIntro:
+		cmpi.b	#id_GHZ,(v_zone).w	; are we in Green Hill Zone? 
+		bne.s 	.done 			; if not, stop 
+		tst.w	(f_demo).w 		; are we in a demo? 
+		bne.s 	.done 			; if so, stop (demo = 0) 
+		cmpi.b	#1,(v_timesec).w	; have 9 minutes elapsed?
+		bhi.s	.done			; if higher than, stop 
+		beq.s	.unlock			; if equal to, unlock 
+		tst.b	(v_timemin).w		; past the first minute
+		bne.s	.done			; if so, branch 
+		
+		move.b	#1,(f_lockctrl).w 			; lock controls
+		move.w  #(btnR<<8),(v_jpadhold2).w 		; make Sonic run to the right 
+		move.w 	#$600,obInertia(a0)  			; set speed 
+		bra.s 	.done 
+.unlock: 	
+		move.b	#0,(f_lockctrl).w 			; unlock controls
+
+.done: 
+		rts 
+		

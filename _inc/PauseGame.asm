@@ -15,7 +15,7 @@ PauseGame:
 	; Pause_StopGame:
 	.startPause:
 		move.w	#1,(f_pause).w			; pause the game
-;		move.b	#1,(v_snddriver_ram.f_pausemusic).w ; pause music
+		move.b	#1,(v_snddriver_ram.f_pausemusic).w ; pause music
 ; ---------------------------------------------------------------------------
 
 ; Pause_Loop:

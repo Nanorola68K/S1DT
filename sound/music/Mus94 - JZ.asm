@@ -532,7 +532,7 @@ Mus1A_JZ_PSG3:
 	dc.b	nMaxPSG, $02
 
 Mus1A_JZ_Jump06:
-	dc.b	nMaxPSG, $02
+	dc.b	nMaxPSG, $01
 	smpsPSGAlterVol     $04
 	dc.b	nMaxPSG
 	smpsPSGAlterVol     $02
@@ -3394,22 +3394,22 @@ Mus1A_JZ_Jump06:
 
 ; DAC Data
 Mus1A_JZ_DAC:
-	dc.b	dNewKick, $14, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick
-	dc.b	dNewSnare, dNewKick, $01
+	dc.b	dKick, $14, dSnare, dKick, dSnare, dKick, dSnare, dKick, dSnare, dKick, dSnare, dKick
+	dc.b	dSnare, dKick, $01
 
 Mus1A_JZ_Jump00:
-	dc.b	nRst, $13, dNewSnare, $14, dNewKick, $0E, dNewSnare, $06, dNewSnare, $14, dNewKick, dNewSnare
-	dc.b	dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare
-	dc.b	dNewKick, $0E, dNewSnare, $06, dNewSnare, $0E, dNewSnare, $06, dNewKick, $14, dNewSnare, dNewKick
-	dc.b	dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick
-	dc.b	$0E, dNewSnare, $06, dNewSnare, $14, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick
-	dc.b	dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewSnare, $07, dNewSnare, dNewSnare, $06
-	dc.b	dNewSnare, $07, dNewSnare, dNewSnare, $06, dNewKick, $14, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare
-	dc.b	dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, $0E, dNewSnare, $06
-	dc.b	dNewSnare, $14, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, $64, dNewSnare
-	dc.b	$07, dNewSnare, dNewSnare, $06, dNewSnare, $07, dNewSnare, dNewSnare, $06, dNewSnare, $07, dNewSnare
-	dc.b	dNewSnare, $06, dNewSnare, $07, dNewSnare, dNewSnare, $06, dNewKick, $14, dNewSnare, dNewKick, dNewSnare
-	dc.b	dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, dNewSnare, dNewKick, $01
+	dc.b	nRst, $13, dSnare, $14, dKick, $0E, dSnare, $06, dSnare, $14, dKick, dSnare
+	dc.b	dKick, dSnare, dKick, dSnare, dKick, dSnare, dKick, dSnare, dKick, dSnare, dKick, dSnare
+	dc.b	dKick, $0E, dSnare, $06, dSnare, $0E, dSnare, $06, dKick, $14, dSnare, dKick
+	dc.b	dSnare, dKick, dSnare, dKick, dSnare, dKick, dSnare, dKick, dSnare, dKick, dSnare, dKick
+	dc.b	$0E, dSnare, $06, dSnare, $14, dKick, dSnare, dKick, dSnare, dKick, dSnare, dKick
+	dc.b	dSnare, dKick, dSnare, dKick, dSnare, dKick, dSnare, dSnare, $07, dSnare, dSnare, $06
+	dc.b	dSnare, $07, dSnare, dSnare, $06, dKick, $14, dSnare, dKick, dSnare, dKick, dSnare
+	dc.b	dKick, dSnare, dKick, dSnare, dKick, dSnare, dKick, dSnare, dKick, $0E, dSnare, $06
+	dc.b	dSnare, $14, dKick, dSnare, dKick, dSnare, dKick, dSnare, dKick, dSnare, $64, dSnare
+	dc.b	$07, dSnare, dSnare, $06, dSnare, $07, dSnare, dSnare, $06, dSnare, $07, dSnare
+	dc.b	dSnare, $06, dSnare, $07, dSnare, dSnare, $06, dKick, $14, dSnare, dKick, dSnare
+	dc.b	dKick, dSnare, dKick, dSnare, dKick, dSnare, dKick, dSnare, dKick, $01
 	smpsJump            Mus1A_JZ_Jump00
 
 Mus1A_JZ_Voices:

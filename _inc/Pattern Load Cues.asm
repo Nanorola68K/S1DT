@@ -307,6 +307,10 @@ PLC_FMZ:	plcheader
 		plcm	Nem_Chopper,	ArtTile_Chopper_ABZ		; chopper enemy
 		plcm	Nem_Crabmeat,	ArtTile_Crabmeat_ABZ		; crabmeat enemy
 		plcm    Nem_MzFire,	ArtTile_FMZ_Fireball    	; fireball
+		plcm 	Nem_RockFMZ, 	ArtTile_RockFMZ 		; Fire Mountain Zone Rock 
+		plcm 	Nem_Goal, 	ArtTile_Goal 			; sonic cd goal
+		plcm 	Nem_GoUp,  	ArtTile_GoUp 			; ssta93 go up sign
+		plcm 	Nem_Flower, 	ArtTile_Flower			; sonic cd flower??? 
 PLC_FMZ_end:
 
 PLC_FMZ2:	plcheader
@@ -464,9 +468,6 @@ PLC_FMZAnimals:	plcheader
 		plcm	Nem_Rabbit, ArtTile_Animal_1			; rabbit
 		plcm	Nem_Flicky, ArtTile_Animal_2			; flicky
 		plcm	Nem_Cater,	ArtTile_FMZ_Caterkiller		; caterkiller enemy
-		plcm 	Nem_Goal, 	ArtTile_Goal 				; sonic cd goal
-		plcm 	Nem_GoUp,   ArtTile_GoUp 				; ssta93 go up sign
-		plcm 	Nem_Flower, ArtTile_Flower			; sonic cd flower??? 
 PLC_FMZAnimals_end:
 
 ; Pattern load cues - TSZ animals 

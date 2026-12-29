@@ -14,16 +14,16 @@ objptr:		macro *,objectpointer
 
 ; ID label			Object label		  ID value
 id_SonicPlayer:		objptr	SonicPlayer		; 01
-id_Goal:			objptr	Goal			; 02
-id_GoUp:			objptr	GoUp			; 03
-id_Flower:			objptr	Flower_FMZ		; 04
+id_Goal:		objptr	Goal			; 02
+id_GoUp:		objptr	GoUp			; 03
+id_Flower:		objptr	Flower_FMZ		; 04
 id_SpindashDust: 	objptr  SpindashDust 		; 05
 id_AfterImage:		objptr	AfterImage		; 06
-id_Obj07:			objptr	NullObject		; 07
-id_Splash:			objptr	Splash			; 08
+id_RockFMZ: 		objptr 	RockFMZ 		; 07 
+id_Splash:		objptr	Splash			; 08
 id_SonicSpecial:	objptr	SonicSpecial		; 09
 id_DrownCount:		objptr	DrownCount		; 0A
-id_Pole:			objptr	Pole			; 0B
+id_Pole:		objptr	Pole			; 0B
 id_FlapDoor:		objptr	FlapDoor		; 0C
 id_Signpost:		objptr	Signpost		; 0D
 id_TitleSonic:		objptr	TitleSonic		; 0E
@@ -159,6 +159,7 @@ id_SelectBar: 		objptr 	SelectBar 		; 8F
 id_SelectText: 		objptr 	SelectText 		; 90 
 id_SelectTime: 		objptr 	SelectTime		; 91 
 id_SegaSonic: 		objptr  SegaSonic 		; 92 
+
 ; ---------------------------------------------------------------------------
 
 NullObject:

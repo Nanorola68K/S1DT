@@ -98,8 +98,9 @@ BranchTo16_DeleteObject ; BranchTo
 ; loc_1DE4A:
 obj05_CheckSkid:
 	lea	(v_player).w,a2 ; a2=character
-	cmpi.b	#id_Stop,obAnim(a2)	; SonAni_Stop
+	cmpi.b	#id_Stop,obAnim(a2)	; SonAni_Stop 
 	beq.s	obj05_SkidDust
+	cmpi.b 	#id_Figure8,obAnim(a2)
 	move.b	#2,obRoutine(a0)
 	move.b	#0,obj05_dust_timer(a0)
 	rts

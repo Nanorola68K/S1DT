@@ -334,6 +334,7 @@ bgm_SuperSonic: 	equ ((ptr_mus9B-MusicIndex)/4)+bgm__First
 bgm_SelectStart: 	equ ((ptr_mus9C-MusicIndex)/4)+bgm__First 
 bgm_Sega: 	equ ((ptr_mus9D-MusicIndex)/4)+bgm__First 
 bgm_Competition:	equ ((ptr_mus9E-MusicIndex)/4)+bgm__First 
+bgm_PalmtreePanic: 	equ ((ptr_mus9F-MusicIndex)/4)+bgm__First 
 bgm__Last:	equ ((ptr_musend-MusicIndex-4)/4)+bgm__First
 
 ; Sound effects
@@ -533,6 +534,15 @@ ArtTile_SBZ_Trap_Door:		equ $492
 ArtTile_SBZ_Vanishing_Block:	equ $4C3
 ArtTile_SBZ_Spinning_Platform:	equ $4DF
 
+; Jungle Zone 
+ArtTile_Chopper_ABZ:		equ $47B  
+ArtTile_Buzz_Bomber_ABZ:	equ $444
+
+; Fire Mountain Zone 
+ArtTile_FMZ_Caterkiller:	equ $444 
+ArtTile_FMZ_Fireball:		equ $9400/$20  
+ArtTile_RockFMZ: 		equ $4CC
+
 ; Select Screen 
 ArtTile_SelectSon: 		equ $AC
 ArtTile_SelectBar: 		equ $16C
@@ -540,7 +550,7 @@ ArtTile_SelectText: 		equ $117
 ArtTile_SelectTime: 		equ $1A8
 
 ; Alternate Sega Screen: 
-ArtTile_SegaSonic: 		equ $93
+ArtTile_SegaSonic: 		equ $4CC
 
 ; Final Zone
 ArtTile_FZ_Boss:		equ $300
@@ -555,11 +565,7 @@ ArtTile_Crabmeat:		equ $400
 ArtTile_Crabmeat_ABZ:		equ $400
 ArtTile_UnusedExplosion:	equ $41C ; Unused
 ArtTile_Buzz_Bomber:		equ $444
-ArtTile_Buzz_Bomber_ABZ:		equ $444
 ArtTile_Chopper:		equ $47B
-ArtTile_Chopper_ABZ:		equ $47B
-ArtTile_FMZ_Caterkiller:	equ $444 
-ArtTile_FMZ_Fireball:	equ $9400/$20    
 ArtTile_Yadrin:			equ $47B
 ArtTile_Jaws:			equ $486
 ArtTile_Newtron:		equ $49B
@@ -599,7 +605,8 @@ ArtTile_Lamppost:		equ $7A0
 ArtTile_Ring:			equ $7B2
 ArtTile_Lives_Counter:		equ $7D4
 ArtTile_Lives_Counter_Num:	equ ArtTile_Lives_Counter+9
-ArtTile_SpindashDust: 		equ $4CC 
+ArtTile_SpindashDust: 		equ $50B
+
 
 ; Eggman
 ArtTile_Eggman:			equ $400
