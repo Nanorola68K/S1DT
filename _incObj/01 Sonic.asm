@@ -2587,6 +2587,12 @@ Sonic_GHZIntro:
 		tst.b	(v_timemin).w		; Have we passed the first minute? 
 		bne.s	.done			; if so, branch 
 		
+		move.b	#id_ShieldItem,(v_starsobj1).w	; load 1st stars object
+		move.b	#1,(v_starsobj1+obAnim).w	; set shortest travel delay
+		move.b	#id_ShieldItem,(v_starsobj2).w	; load 2nd stars object
+		move.b	#2,(v_starsobj2+obAnim).w	; set short travel delay
+		move.b	#id_ShieldItem,(v_starsobj3).w	; load 3rd stars object
+		move.b	#3,(v_starsobj3+obAnim).w	; set long travel delay
 		move.b 	#1,(f_lockctrl).w 	; lock controls 
 		move.w  #(btnR<<8),(v_jpadhold2).w ; make Sonic run to the right
 		move.w 	$600,obInertia(a0) 	; set speed 

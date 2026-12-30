@@ -101,6 +101,7 @@ PLC_Main2_end:
 ; ---------------------------------------------------------------------------
 PLC_Explode:	plcheader
 		plcm	Nem_Explode,	ArtTile_Explosion		; explosion
+		plcm 	Nem_FireExplode, ArtTile_FireExplosion 		; firey explosion 
 PLC_Explode_end:
 
 ; ---------------------------------------------------------------------------

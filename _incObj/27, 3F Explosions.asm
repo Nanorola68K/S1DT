@@ -20,6 +20,7 @@ oExplodeBadnik: 	equ objoff_3F 	; from badnik flag
 ExItem_Animal:	; Routine 0
 		addq.b	#2,obRoutine(a0)		; advance to ExItem_Main
 		move.b	#1,oExplodeBadnik(a0)		; set from badnik flag 
+		move.b 	#0,oMonitor(a0) 		; clear "from monitor" flag 
 		bsr.w	FindFreeObj			; find a free object slot
 		bne.s	ExItem_Main			; if object RAM is full, skip loading animal object
 		_move.b	#id_Animals,obID(a1)		; load animal object
@@ -30,7 +31,6 @@ ExItem_Animal:	; Routine 0
 
 ExItem_Main:	; Routine 2 - set directly for non-Badnik objects (e.g. monitors)
 		addq.b	#2,obRoutine(a0)		; advance to ExItem_Animate
-		move.l	#Map_ExplodeItem,obMap(a0)	; set mappings
 		move.w	#ArtTile_Explosion,obGfx(a0)	; set art tile
 		move.b	#sprite_cam_field,obRender(a0)	; set to playfield-positioned mode
 		move.b	#1,obPriority(a0)		; set sprite priority (above Sonic)
@@ -38,7 +38,14 @@ ExItem_Main:	; Routine 2 - set directly for non-Badnik objects (e.g. monitors)
 		move.b	#24/2,obActWid(a0)		; set sprite display width
 		move.b	#8-1,obTimeFrame(a0)		; set frame interval to 8 frames
 		move.b	#0,obFrame(a0)			; start at frame 0 
-		move.w 	#sfx_BreakItem,d0 
+		move.l 	#Map_ExplodeItem,obMap(a0) 	; set monitor 
+		move.w 	#sfx_BreakItem,d0 		; set monitor sound 
+		tst.b 	oMonitor(a0) 			; is from monitor? 
+		bne.s 	.play 	 			; if so, play sound 
+		move.w	#ArtTile_FireExplosion,obGfx(a0); set art tile
+		move.l 	#Map_ExplodeBomb,obMap(a0) 	; set monitor mappings 
+		move.w 	#sfx_Explode,d0 		; set monitor sound 
+	.play: 	
 		jsr 	(QueueSound2).l			; play it 
  
 ; ---------------------------------------------------------------------------

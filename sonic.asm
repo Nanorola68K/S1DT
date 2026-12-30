@@ -4753,6 +4753,10 @@ Nem_Monitors:	binclude	"artnem/Monitors.nem"
 		even
 Nem_Explode:	binclude	"artnem/Explosion.nem"
 		even
+Nem_FireExplode: binclude 	"artnem/FireExplosion.nem" 
+		even 
+		include 	"_maps/FireExplosions.asm" 
+		even 
 Nem_Points:	binclude	"artnem/Points.nem"	; points from destroyed enemy or object
 		even
 Nem_GameOver:	binclude	"artnem/Game Over.nem"	; game over / time over

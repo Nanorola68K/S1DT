@@ -585,6 +585,7 @@ ArtTile_Title_Card:		equ $580
 ArtTile_Animal_1:		equ $580
 ArtTile_Animal_2:		equ $592
 ArtTile_Explosion:		equ $5A0
+ArtTile_FireExplosion: 		equ $3E3 
 ArtTile_Monitor:		equ $680
 ArtTile_HUD:			equ $6CA
 MapOff_HUDCentis:		equ -6

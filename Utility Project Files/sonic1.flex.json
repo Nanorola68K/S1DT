@@ -228,7 +228,9 @@
                                 "label": ""
                             },
                             "expanded": true,
-                            "config": {}
+                            "config": {
+                                "mapMacros": true
+                            }
                         }
                     ],
                     "isDirectory": true,
@@ -902,14 +904,43 @@
                     ],
                     "art": {
                         "path": "../artnem/Explosion.nem",
-                        "compression": "Uncompressed",
+                        "compression": "Nemesis",
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
                     },
                     "mappings": {
                         "path": "../_maps/Explosions.asm",
+                        "label": "Map_ExplodeItem"
+                    },
+                    "dplcs": {
+                        "enabled": false,
+                        "path": "",
                         "label": ""
+                    },
+                    "config": {
+                        "mapMacros": true
+                    }
+                },
+                {
+                    "format": "Sonic 1.js",
+                    "name": "Firey Explosions",
+                    "palettes": [
+                        {
+                            "path": "../palette/Sonic.bin",
+                            "length": 1
+                        }
+                    ],
+                    "art": {
+                        "path": "../artnem/FireExplosion.nem",
+                        "compression": "Nemesis",
+                        "offset": 0,
+                        "paletteLine": 0,
+                        "extra": []
+                    },
+                    "mappings": {
+                        "path": "../_maps/FireExplosions.asm",
+                        "label": "Map_ExplodeBomb"
                     },
                     "dplcs": {
                         "enabled": false,
@@ -1692,7 +1723,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": true,
+            "expanded": false,
             "config": {}
         },
         {
