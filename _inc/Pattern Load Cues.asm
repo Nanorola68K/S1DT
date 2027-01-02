@@ -92,8 +92,7 @@ PLC_Main_end:
 ; ---------------------------------------------------------------------------
 PLC_Main2:	plcheader
 		plcm	Nem_Monitors,	ArtTile_Monitor			; monitors
-		plcm	Nem_Shield,	ArtTile_Shield			; shield
-		plcm	Nem_Stars,	ArtTile_Invincibility		; invincibility stars
+		
 PLC_Main2_end:
 
 ; ---------------------------------------------------------------------------
@@ -101,7 +100,14 @@ PLC_Main2_end:
 ; ---------------------------------------------------------------------------
 PLC_Explode:	plcheader
 		plcm	Nem_Explode,	ArtTile_Explosion		; explosion
+		plcm 	Nem_FireExplode, ArtTile_FireExplosion 		; firey explosion 
+		plcm	Nem_Stars, 	ArtTile_Invincibility		
+		plcm	Nem_Shield,	ArtTile_Shield			; shield
+		plcm 	Nem_HSpring,	ArtTile_Spring_Horizontal
+		plcm 	Nem_VSpring,	ArtTile_Spring_Vertical 
+		plcm	Nem_Spikes,     ArtTile_Spikes                 ; spikes
 PLC_Explode_end:
+
 
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - game/time over
@@ -122,9 +128,6 @@ PLC_GHZ:	plcheader
 		plcm	Nem_Chopper,	ArtTile_Chopper			; chopper enemy
 		plcm	Nem_Newtron,	ArtTile_Newtron			; newtron enemy
 		plcm	Nem_Motobug,	ArtTile_Moto_Bug		; motobug enemy
-		plcm	Nem_Spikes,	ArtTile_Spikes			; spikes
-		plcm	Nem_HSpring,	ArtTile_Spring_Horizontal	; horizontal spring
-		plcm	Nem_VSpring,	ArtTile_Spring_Vertical		; vertical spring
 PLC_GHZ_end:
 
 PLC_GHZ2:	plcheader
@@ -291,9 +294,6 @@ PLC_ABZ:	plcheader
 PLC_ABZ_end:
 
 PLC_ABZ2:	plcheader
-		plcm	Nem_Spikes,     ArtTile_Spikes                 ; spikes
-		plcm	Nem_HSpring,    ArtTile_Spring_Horizontal      ; horizontal spring
-		plcm	Nem_VSpring,    ArtTile_Spring_Vertical        ; vertical spring
 PLC_ABZ2_end:
 
 ; End of Jungle pattern load cues 
@@ -314,9 +314,7 @@ PLC_FMZ:	plcheader
 PLC_FMZ_end:
 
 PLC_FMZ2:	plcheader
-		plcm	Nem_Spikes,     ArtTile_Spikes                 ; spikes
-		plcm	Nem_HSpring,    ArtTile_Spring_Horizontal      ; horizontal spring
-		plcm	Nem_VSpring,    ArtTile_Spring_Vertical        ; vertical spring
+
 PLC_FMZ2_end:
 
 ; End of Fire Mountain pattern load cues
@@ -332,9 +330,7 @@ PLC_TSZ:	plcheader
 PLC_TSZ_end:
 
 PLC_TSZ2:	plcheader
-		plcm	Nem_Spikes,     ArtTile_Spikes                 ; spikes
-		plcm	Nem_HSpring,    ArtTile_Spring_Horizontal      ; horizontal spring
-		plcm	Nem_VSpring,    ArtTile_Spring_Vertical        ; vertical spring
+		
 PLC_TSZ2_end:
 
 ; End of Tropical Sun pattern load cues

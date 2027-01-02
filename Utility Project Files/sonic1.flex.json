@@ -193,7 +193,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "config": {}
         },
         {
@@ -202,6 +202,30 @@
                 {
                     "name": "Title Cards",
                     "children": [
+                        {
+                            "format": "Sonic 1.js",
+                            "name": "Big F",
+                            "palettes": [],
+                            "art": {
+                                "path": "../artunc/BigF.unc",
+                                "compression": "Uncompressed",
+                                "offset": 0,
+                                "paletteLine": 0,
+                                "extra": []
+                            },
+                            "mappings": {
+                                "path": "",
+                                "label": ""
+                            },
+                            "dplcs": {
+                                "enabled": false,
+                                "path": "",
+                                "label": ""
+                            },
+                            "config": {
+                                "mapMacros": true
+                            }
+                        },
                         {
                             "format": "Sonic 1.js",
                             "name": "Title Card Objects",
@@ -228,11 +252,13 @@
                                 "label": ""
                             },
                             "expanded": true,
-                            "config": {}
+                            "config": {
+                                "mapMacros": true
+                            }
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": false,
+                    "expanded": true,
                     "config": {}
                 },
                 {
@@ -792,7 +818,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "config": {}
         },
         {
@@ -902,14 +928,43 @@
                     ],
                     "art": {
                         "path": "../artnem/Explosion.nem",
-                        "compression": "Uncompressed",
+                        "compression": "Nemesis",
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
                     },
                     "mappings": {
                         "path": "../_maps/Explosions.asm",
+                        "label": "Map_ExplodeItem"
+                    },
+                    "dplcs": {
+                        "enabled": false,
+                        "path": "",
                         "label": ""
+                    },
+                    "config": {
+                        "mapMacros": true
+                    }
+                },
+                {
+                    "format": "Sonic 1.js",
+                    "name": "Firey Explosions",
+                    "palettes": [
+                        {
+                            "path": "../palette/Sonic.bin",
+                            "length": 1
+                        }
+                    ],
+                    "art": {
+                        "path": "../artnem/FireExplosion.nem",
+                        "compression": "Nemesis",
+                        "offset": 0,
+                        "paletteLine": 0,
+                        "extra": []
+                    },
+                    "mappings": {
+                        "path": "../_maps/FireExplosions.asm",
+                        "label": "Map_ExplodeBomb"
                     },
                     "dplcs": {
                         "enabled": false,
@@ -1729,7 +1784,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "config": {}
         },
         {

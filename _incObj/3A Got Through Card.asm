@@ -63,13 +63,7 @@ Got_Loop:
 ; Got_Move:
 Got_MoveIn:
 		; Routine 2
-		move.w	card_mainX(a0),d1			; get target moving-in X-position
-		sub.w	obX(a0),d1				; calculate difference to current X-position
-		bpl.s	.pos					; is result positive? if yes, branch
-		neg.w	d1					; otherwise, make it positive
-		.pos:	lsr.w	#3,d1					; divide difference by 8
-		addq.w	#1,d1					; set lower cap speed to 1px/frame
-		
+		moveq	#$10,d1					; get x move in speed 	
 		move.w	got_mainX(a0),d0			; get target moving in X-position
 		cmp.w	obX(a0),d0				; has item reached its target position?
 		beq.s	.reachedXTarget				; if yes, branch
@@ -113,8 +107,7 @@ Got_MoveIn:
 		bne.s	.checkOffScreen				; if not, branch
 		addq.b	#2,obRoutine(a0)			; set to Got_Wait (4)
 		move.w	#3*60,obTimeFrame(a0)			; set time delay before tally to 3 seconds
-		move.w	#bgm_GotThrough,d0
-		jsr	(QueueSound2).l	; play "Sonic got through" music
+
 ; ---------------------------------------------------------------------------
 
 Got_Wait:	; Routine 4, 8, $C

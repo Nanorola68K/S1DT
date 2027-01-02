@@ -177,10 +177,12 @@ Mon_BreakOpen:	; Routine 4 (set from ReactToItem)
 		move.w	obY(a0),obY(a1)			; copy Y position
 		move.b	obAnim(a0),obAnim(a1)		; copy animation (which also handles the power-up)
 
+oMonitor: 	equ 	objoff_3A 
 Mon_Explode:
 		bsr.w	FindFreeObj			; find another free object slot
 		bne.s	Mon_RememberBroken		; if object RAM is full, branch
-		_move.b	#id_ExplosionItem,obID(a1)	; load explosion object
+		move.b	#id_ExplosionItem,obID(a1)	; load explosion object
+		move.b 	#1,oMonitor(a1) 		; set "from monitor" flag 
 		addq.b	#2,obRoutine(a1)		; skip over ExItem_Animal so no animal is spawned
 		move.w	obX(a0),obX(a1)			; copy X position
 		move.w	obY(a0),obY(a1)			; copy Y position

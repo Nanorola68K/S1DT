@@ -2812,7 +2812,7 @@ Level_PlayBgm:
 		lea	(MusicList).l,a1		; load music playlist
 		move.b	(a1,d0.w),d0			; get music ID for current level
 		bsr.w	QueueSound1			; play music
-		move.b	#id_TitleCard,(v_titlecard).w	; load title card object
+		
 ; ---------------------------------------------------------------------------
 
 Level_TtlCardLoop: ; move in title cards, stay on them until PLCs have finished
@@ -2974,10 +2974,12 @@ Level_DelayLoop:
 		; level has faded in, make title cards move and enter main loop
 		tst.w	(f_demo).w			; is an ending sequence demo running?
 		bmi.s	Level_ClrCardArt		; if yes, load explosion and animal graphics now
-		addq.b	#2,(v_ttlcardname+obRoutine).w	; make title card move (name)
-		addq.b	#4,(v_ttlcardzone+obRoutine).w	; make title card move ("ZONE")
-		addq.b	#4,(v_ttlcardact+obRoutine).w	; make title card move ("ACT")
-		addq.b	#4,(v_ttlcardoval+obRoutine).w	; make title card move (blue oval)
+;		bsr.w	PaletteFadeIn			causes a 2x fade in 
+;		addq.b	#2,(v_ttlcardname+obRoutine).w	; make title card move (name)
+;		addq.b	#4,(v_ttlcardzone+obRoutine).w	; make title card move ("ZONE")
+;		addq.b	#4,(v_ttlcardact+obRoutine).w	; make title card move ("ACT")
+;		addq.b	#4,(v_ttlcardoval+obRoutine).w	; make title card move (blue oval)
+		move.b	#id_TitleCard,(v_titlecard).w	; load title card object
 		bra.s	Level_StartGame
 ; ===========================================================================
 
@@ -4753,6 +4755,10 @@ Nem_Monitors:	binclude	"artnem/Monitors.nem"
 		even
 Nem_Explode:	binclude	"artnem/Explosion.nem"
 		even
+Nem_FireExplode: binclude 	"artnem/FireExplosion.nem" 
+		even 
+		include 	"_maps/FireExplosions.asm" 
+		even 
 Nem_Points:	binclude	"artnem/Points.nem"	; points from destroyed enemy or object
 		even
 Nem_GameOver:	binclude	"artnem/Game Over.nem"	; game over / time over

@@ -58,10 +58,10 @@ TitleCard_FMZ2:	equs "FIRE MOUNTAIN"
 TitleCard_FMZ3:	equs "FIRE MOUNTAIN"
 TitleCard_FMZ4:	equs "FIRE MOUNTAIN"
 
-TitleCard_GCZ1:	equs "TROPICAL SUN" 
-TitleCard_GCZ2:	equs "TROPICAL SUN"
-TitleCard_GCZ3:	equs "TROPICAL SUN"
-TitleCard_GCZ4:	equs "TROPICAL SUN"
+TitleCard_GCZ1:	equs "GOLDEN CAPITAL" 
+TitleCard_GCZ2:	equs "GOLDEN CAPITAL" 
+TitleCard_GCZ3:	equs "GOLDEN CAPITAL" 
+TitleCard_GCZ4:	equs "GOLDEN CAPITAL" 
 
 TitleCard_Zone:	equs "ZONE"
 TitleCard_UseLowerAct: equ 0	; 0 = ACT // 1 = Act
@@ -90,13 +90,18 @@ TTL_SmallOvalTiles:	equ 2	; tiles used by the blue oval (repurposed)
 TTL_BonuTiles:		equ 8	; tiles used by the "BONU" results letters
 SonicHasPassed_Tiles:	equ TTL_LetterTiles*(strlen("\TitleCard_SonicHas") + strlen("\TitleCard_Passed"))
 
-TTL_BONU:		equ TTL_OvalTiles+TTL_ActTxtTiles+SonicHasPassed_Tiles+2
+TTL_BONU:		equ TTL_OvalTiles+TTL_ActTxtTiles+TTL_NumberTiles+TTL_GotTiles
+TTL_GotTiles:		equ 58
 TTL_SmOval:		equ TTL_BONU+TTL_BonuTiles
 TTL_SmOvalSSR:		equ TTL_OvalTiles+100+TTL_BonuTiles+TTL_SmallOvalTiles
 
-TTL_Numbers:		equ ("Z"-"A"+1)*TTL_LetterTiles*tile_size
+TTL_Numbers:		equ 264*tile_size
 TTL_ActText:		equ ("z"-"A"+1)*TTL_LetterTiles*tile_size+(TTL_ActTxtTiles*TitleCard_UseLowerAct*tile_size)
-TTL_BlueOval:		equ ((("z"-"A"+1)*TTL_LetterTiles)+TTL_ActTxtTiles*2)*tile_size
+TTL_BlueOval:		equ ((("z"-"A"+1)*TTL_LetterTiles)+TTL_ActTxtTiles*2)*tile_size ; =((( 122 - 65 + 1) x 4 ) + 3 x 2) x 32 = 7616 
+											; without tile_size, it equals 238 ($EE) 
+; z = 122 
+; A = 65 
+
 TTL_EOL:		equ (((("z"-"A"+1)*TTL_LetterTiles)+TTL_ActTxtTiles*2)+TTL_OvalTiles)*tile_size
 ; ---------------------------------------------------------------------------
 
@@ -104,24 +109,33 @@ TitleCards_LoadArt:
 		move.w	sr,-(sp)
 		disable_ints
 
-		; blue oval, act text, act number
-		bsr.w	TTL_LoadMainPatterns
+		; blue oval, act text, act number (level card has its own VRAM address)
+		lea	(vdp_data_port).l,a6
+		locVRAM	ArtTile_Level_Card*tile_size
+		bsr.w	TTL_LoadMainAtAddress
 
 		; zone text
-		lea	TTLCard_Zone_Array(pc),a2
-		bsr.w	TTL_WriteLetters
-
+;		lea	TTLCard_Zone_Array(pc),a2
+;		bsr.w	TTL_WriteLetters
+		
+		cmpi.b 	#id_FMZ,(v_zone).w 	; we in fmz? 
+		bne.s 	.regular 		; if not, branch 
+		lea	(Unc_TitleFMZ).l,a1
+		move.w	#((Unc_TitleFMZ_End-Unc_TitleFMZ)/tile_size)-1,d1
+		bsr.w	TTL_LoadTiles
+		bra.s	.done
+.regular: 
 		; letters
 		moveq	#0,d0
 		move.b	(v_zone).w,d0
 		add.w	d0,d0
 		add.w	d0,d0
 		add.b	(v_act).w,d0
-		lsl.b	#3,d0
+		lsl.w	#3,d0
 		lea	TTL_ConData(pc),a2
 		movea.l	4(a2,d0.w),a2
 		bsr.w	TTL_WriteLetters
-
+.done:
 		move.w	(sp)+,sr
 		rts
 
@@ -139,13 +153,17 @@ Got_LoadArt:
 		bsr.w	TTL_LoadMainPatterns
 
 		; "Sonic Has" text
-		lea	TTLCard_Got_SonicHas_Array(pc),a2
-		bsr.w	TTL_WriteLetters
+;		lea	TTLCard_Got_SonicHas_Array(pc),a2
+;		bsr.w	TTL_WriteLetters
 
 		; "Passed" text
- 		lea	TTLCard_Got_Passed_Array(pc),a2
-		bsr.w	TTL_WriteLetters
-
+; 		lea	TTLCard_Got_Passed_Array(pc),a2
+;		bsr.w	TTL_WriteLetters
+		
+		lea	(Unc_GotThrough).l,a1
+		moveq	#TTL_GotTiles-1,d1
+		bsr.w	TTL_LoadTiles
+		
 		; "BONU" and small oval
 		lea	(Unc_TitleCard+TTL_EOL).l,a1
 		moveq	#(TTL_SmallOvalTiles+TTL_BonuTiles)-1,d1
@@ -224,9 +242,15 @@ TTL_LoadTiles:
 
 ; ---------------------------------------------------------------------------
 
-TTL_LoadMainPatterns:
-		; blue oval
-		bsr.s	TTL_SetBaseAndLoadOval
+TTL_LoadMainPatterns:	; results screen 
+		lea	(vdp_data_port).l,a6
+		locVRAM	ArtTile_Title_Card*tile_size
+
+TTL_LoadMainAtAddress:	; a6 and the VRAM address must already be set
+		; oval slot
+		lea	(Unc_TitleCard).l,a1
+		moveq	#TTL_OvalTiles-1,d1
+		bsr.w	TTL_LoadTiles
 
 		; act text
 		lea	(Unc_TitleCard+TTL_ActText).l,a1
@@ -251,7 +275,7 @@ TTL_SetBaseAndLoadOval:
 		lea	(vdp_data_port).l,a6
 		locVRAM	ArtTile_Title_Card*tile_size
 
-		lea	(Unc_TitleCard+TTL_BlueOval).l,a1
+		lea	(Unc_TitleCard).l,a1 	; was originally +TTL_OvalTiles 
 		moveq	#TTL_OvalTiles-1,d1
 		bra.s	TTL_LoadTiles
 
@@ -305,7 +329,7 @@ maketitlecard:	macro *,textline,hideAct,specialTileOffset
 				tile: = TTL_OvalTiles+TTL_ActTxtTiles+TTL_NumberTiles+((strlen("\TitleCard_SonicHas")-1)*TTL_LetterTiles)
 			endif
 		else
-			tile: = TTL_OvalTiles+TTL_ActTxtTiles+TTL_NumberTiles+(strlen("\TitleCard_Zone")*TTL_LetterTiles)
+			tile: = TTL_OvalTiles+TTL_ActTxtTiles+TTL_NumberTiles
 
 		endif
 
@@ -364,7 +388,7 @@ maketitlecard:	macro *,textline,hideAct,specialTileOffset
 			noActAdjust: = 0
 		endif
 		name_target: = $0120
-		name_start:  = $0000
+		name_start:  = $0300
 		zone_target: = $00F0+(sizeX/2)+noActAdjust
 		zone_start:  = zone_target-$0240+noActAdjust
 		oval_target: = zone_target+$0018-noActAdjust
@@ -421,17 +445,17 @@ Map_Card:	mappingsTable
 	mappingsTableEntry.w	TTLCard_ABZ2	; JUNGLE ZONE 2
 	mappingsTableEntry.w	TTLCard_ABZ3	; JUNGLE ZONE 3
 	mappingsTableEntry.w	TTLCard_ABZ4	; JUNGLE ZONE 4
-	mappingsTableEntry.w	TTLCard_FMZ1	; FIRE MOUNTAIN ZONE 1
-	mappingsTableEntry.w	TTLCard_FMZ2	; FIRE MOUNTAIN ZONE 2
-	mappingsTableEntry.w	TTLCard_FMZ3	; FIRE MOUNTAIN ZONE 3
-	mappingsTableEntry.w	TTLCard_FMZ4	; FIRE MOUNTAIN ZONE 4
+	mappingsTableEntry.w	TTLCard_FMZ	; FIRE MOUNTAIN ZONE 1
+	mappingsTableEntry.w	TTLCard_FMZ	; FIRE MOUNTAIN ZONE 2
+	mappingsTableEntry.w	TTLCard_FMZ	; FIRE MOUNTAIN ZONE 3
+	mappingsTableEntry.w	TTLCard_FMZ	; FIRE MOUNTAIN ZONE 4
 	mappingsTableEntry.w	TTLCard_GCZ1	; GOLDEN CAPITAL ZONE 1
 	mappingsTableEntry.w	TTLCard_GCZ2	; GOLDEN CAPITAL ZONE 2
 	mappingsTableEntry.w	TTLCard_GCZ3	; GOLDEN CAPITAL ZONE 3
 	mappingsTableEntry.w	TTLCard_GCZ4	; GOLDEN CAPITAL ZONE 4
 
 	zonewarning Map_Card,4*2
-	mappingsTableEntry.w	TTLCard_Zone	; "ZONE" text
+	mappingsTableEntry.w 	TTLCard_Blank 	; Originally TTLCard_Zone 
 	mappingsTableEntry.w	TTLCard_Act	; Act number
 	mappingsTableEntry.w	TTLCard_Oval	; Blue oval
 
@@ -474,26 +498,54 @@ TTLCard_GCZ4:	maketitlecard "\TitleCard_GCZ4",0,0
 TTLCard_Zone:	maketitlecard "\TitleCard_Zone",1,1	; ZONE label (alternate tile offset)
 
 TTLCard_Act:	spriteHeader	; "ACT" and number 1/2/3/4
-	spritePiece	-$14, 4, 3, 1, TTL_OvalTiles, 0, 0, 0, 0
-	spritePiece	 $08, -$C, 2, 3, TTL_OvalTiles+TTL_ActTxtTiles, 0, 0, 0, 0
+;	spritePiece	-$14, 4, 3, 1, TTL_OvalTiles, 0, 0, 0, 0	"ACT" 
+;	spritePiece	 -$1F, $20, 2, 3, TTL_OvalTiles+TTL_ActTxtTiles, 0, 0, 0, 0
 TTLCard_Act_End
 
 TTLCard_Oval:	spriteHeader	; Blue oval, updated tile offsets
-	spritePiece	 -$C, -$1C, 4, 1, $00, 0, 0, 0, 0
-	spritePiece	 $14, -$1C, 1, 3, $04, 0, 0, 0, 0
-	spritePiece	-$14, -$14, 2, 1, $07, 0, 0, 0, 0
-	spritePiece	 -$1C, -$C, 2, 2, $09, 0, 0, 0, 0
-	spritePiece	 -$14, $14, 4, 1, $00, 1, 1, 0, 0
-	spritePiece	   -$1C, 4, 1, 3, $04, 1, 1, 0, 0
-	spritePiece 	     4, $C, 2, 1, $07, 1, 1, 0, 0
-	spritePiece	    $C, -4, 2, 2, $09, 1, 1, 0, 0
-	spritePiece	  -4, -$14, 3, 1, $0D, 0, 0, 0, 0
-	spritePiece	  -$C, -$C, 4, 1, $0C, 0, 0, 0, 0
-	spritePiece	   -$C, -4, 3, 1, $0C, 0, 0, 0, 0
-	spritePiece	   -$14, 4, 4, 1, $0C, 0, 0, 0, 0
-	spritePiece	  -$14, $C, 3, 1, $0C, 0, 0, 0, 0
+;	spritePiece	 -$C, -$1C, 4, 1, $00, 0, 0, 0, 0
+;	spritePiece	 $14, -$1C, 1, 3, $04, 0, 0, 0, 0
+;	spritePiece	-$14, -$14, 2, 1, $07, 0, 0, 0, 0
+;	spritePiece	 -$1C, -$C, 2, 2, $09, 0, 0, 0, 0
+;	spritePiece	 -$14, $14, 4, 1, $00, 1, 1, 0, 0
+;	spritePiece	   -$1C, 4, 1, 3, $04, 1, 1, 0, 0
+;	spritePiece 	     4, $C, 2, 1, $07, 1, 1, 0, 0
+;	spritePiece	    $C, -4, 2, 2, $09, 1, 1, 0, 0
+;	spritePiece	  -4, -$14, 3, 1, $0D, 0, 0, 0, 0
+;	spritePiece	  -$C, -$C, 4, 1, $0C, 0, 0, 0, 0
+;	spritePiece	   -$C, -4, 3, 1, $0C, 0, 0, 0, 0
+;	spritePiece	   -$14, 4, 4, 1, $0C, 0, 0, 0, 0
+;	spritePiece	  -$14, $C, 3, 1, $0C, 0, 0, 0, 0
 TTLCard_Oval_End
 	even
+
+TTLCard_FMZ:	spriteHeader
+		    ; x     y    w  h  t  		            
+	spritePiece  $26, $5A, 2, 3, TTL_OvalTiles+TTL_ActTxtTiles, 0, 0, 0, 0	 ; number 
+	spritePiece -$4C, -$78, 4, 4, $21+$19, 0, 0, 0, 0
+	spritePiece -$4C, -$58, 4, 4, $21+$19, 0, 0, 0, 0
+	spritePiece -$4C, -$38, 4, 4, $31+$19, 0, 0, 0, 0
+	spritePiece -$4C, -$18, 4, 4, $41+$19, 0, 0, 0, 0
+	spritePiece -$4C, 8, 4, 4,    $51+$19, 0, 0, 0, 0
+	spritePiece -$4C, $28, 4, 4,  $61+$19, 0, 0, 0, 0
+	spritePiece -$2C, $30, 4, 3,   9+$19 , 0, 0, 0, 0
+	spritePiece -$2C, -8,  3, 3,   0+$19,  0, 0, 0, 0
+	spritePiece -$C, $30, 4, 3, $15+$19, 0, 0, 0, 0
+	spritePiece -4, $48, 3, 2, $74+$19, 0, 0, 0, 0
+	spritePiece -$C, $50, 1, 1, $7A+$19, 0, 0, 0, 0	
+	spritePiece $14, $30, 1, 3, $71+$19, 0, 0, 0, 0
+	spritePiece $14, $50, 1, 3, $7B+$19, 0, 0, 0, 0
+	spritePiece $1C, $18, 4, 4, $7E+$19, 0, 0, 0, 0
+	spritePiece $1C, $38, 4, 4, $8E+$19, 0, 0, 0, 0
+	spritePiece $1C, $58, 4, 4, $9E+$19, 0, 0, 0, 0
+	spritePiece $3C, $49, 2, 4, $AE+$19, 0, 0, 0, 0
+	spritePiece $3C, $69, 1, 2, $B6+$19, 0, 0, 0, 0
+	spritePiece $44, $69, 1, 1, $B8+$19, 0, 0, 0, 0		
+TTLCard_FMZ_End
+	even
+TTLCard_Blank: 	spriteHeader 
+TTLCard_Blank_End 
+	even 
 
 ; ---------------------------------------------------------------------------
 ; ===========================================================================
@@ -556,9 +608,11 @@ TTL_ConData:
 ; Sprite mappings - Extended "Sonic Has Passed" title cards.
 ; ---------------------------------------------------------------------------
 
+TTL_Shift:	equ $580-ArtTile_Title_Card	; keeps results art in place if the card base moves
+
 Map_Got:	mappingsTable
 	mappingsTableEntry.w	TTLCard_Got_SonicHas
-	mappingsTableEntry.w	TTLCard_Got_Passed
+	mappingsTableEntry.w	TTLCard_Blank 
 	mappingsTableEntry.w	TTLCard_Got_Score
 	mappingsTableEntry.w	TTLCard_Got_TBonus
 	mappingsTableEntry.w	TTLCard_Got_RBonus
@@ -568,36 +622,54 @@ Map_Got:	mappingsTable
 	mappingsTableEntry.w	TTLCard_Act
 	mappingsTableEntry.w	TTLCard_Act
 
-TTLCard_Got_SonicHas:	maketitlecard "\TitleCard_SonicHas",1,1
-TTLCard_Got_Passed:	maketitlecard "\TitleCard_Passed",1,2
+GotText_Tile:	equ TTL_OvalTiles+TTL_ActTxtTiles+TTL_NumberTiles
+
+TTLCard_Got_SonicHas:	spriteHeader
+	spritePiece -$44, -$12, 4, 2, 0+GotText_Tile, 0, 0, 0, 0
+	spritePiece -$24, -$12, 4, 2, 8+GotText_Tile, 0, 0, 0, 0
+	spritePiece $14, -$12, 4, 2, $10+GotText_Tile, 0, 0, 0, 0
+	spritePiece $34, -$12, 2, 2, $18+GotText_Tile, 0, 0, 0, 0
+	spritePiece -4, -$12, 1, 2, $1C+GotText_Tile, 0, 0, 0, 0
+	spritePiece -$3B, 3, 4, 2, $1E+GotText_Tile, 0, 0, 0, 0
+	spritePiece -$1B, 3, 4, 2, $26+GotText_Tile, 0, 0, 0, 0
+	spritePiece 5, 3, 4, 2, $2E+GotText_Tile, 0, 0, 0, 0
+	spritePiece $25, 3, 2, 2, $36+GotText_Tile, 0, 0, 0, 0
+TTLCard_Got_SonicHas_End
+
+TTLCard_Got_Passed:	spriteHeader
+	spritePiece	-$28, -8, 4, 2, GotText_Tile+32, 0, 0, 0, 0
+	spritePiece	  -8, -8, 4, 2, GotText_Tile+40, 0, 0, 0, 0
+	spritePiece	 $18, -8, 4, 2, GotText_Tile+48, 0, 0, 0, 0
+TTLCard_Got_Passed_End
+	even
 
 TTLCard_Got_Score:	spriteHeader		; SCORE
-	spritePiece	-$50, -8, 4, 2, $14A, 0, 0, 0, 0	; "SCOR"
-	spritePiece	-$30, -8, 1, 2, $160, 0, 0, 0, 0	; "E"
+	spritePiece	-$50, -8, 4, 2, $14A+TTL_Shift, 0, 0, 0, 0	; "SCOR"
+	spritePiece	-$30, -8, 1, 2, $160+TTL_Shift, 0, 0, 0, 0	; "E"
 	spritePiece	-$33, -9, 2, 1, TTL_SmOval, 0, 0, 0, 0	; Small oval (upper half)
 	spritePiece	-$34, -1, 2, 1, TTL_SmOval, 1, 1, 0, 0	; Small oval (lower half)
-	spritePiece	 $18, -8, 3, 2, $164, 0, 0, 0, 0	; Tally (first four digits)
-	spritePiece	 $30, -8, 4, 2, $16A, 0, 0, 0, 0	; Tally (last four digits)
+	spritePiece	 $18, -8, 3, 2, $164+TTL_Shift, 0, 0, 0, 0	; Tally (first four digits)
+	spritePiece	 $30, -8, 4, 2, $16A+TTL_Shift, 0, 0, 0, 0	; Tally (last four digits)
 TTLCard_Got_Score_End
 
 TTLCard_Got_TBonus:	spriteHeader		; TIME BONUS
-	spritePiece	-$50, -8, 4, 2, $15A, 0, 0, 0, 0	; "TIME"
+	spritePiece	-$50, -8, 4, 2, $15A+TTL_Shift, 0, 0, 0, 0	; "TIME"
 	spritePiece	-$27, -7, 4, 2, TTL_BONU, 0, 0, 0, 0	; "BONU"
-	spritePiece	-$07, -8, 1, 2, $14A, 0, 0, 0, 0	; "S"
+	spritePiece	-$07, -8, 1, 2, $14A+TTL_Shift, 0, 0, 0, 0	; "S"
 	spritePiece	-$0A, -9, 2, 1, TTL_SmOval, 0, 0, 0, 0	; Small oval (upper half)
 	spritePiece	-$0B, -1, 2, 1, TTL_SmOval, 1, 1, 0, 0	; Small oval (lower half)
-	spritePiece	 $28, -$8, 4, 2, -$10, 0, 0, 0, 0	; Tally (first four digits)
-	spritePiece	 $48, -8, 1, 2, $170, 0, 0, 0, 0	; Tally (last four digits)
+	spritePiece	 $28, -$8, 4, 2, -$10+TTL_Shift, 0, 0, 0, 0	; Tally (first four digits)
+	spritePiece	 $48, -8, 1, 2, $170+TTL_Shift, 0, 0, 0, 0	; Tally (last four digits)
 TTLCard_Got_TBonus_End
 
 TTLCard_Got_RBonus:	spriteHeader		; RING BONUS
-	spritePiece	-$50, -8, 4, 2, $152, 0, 0, 0, 0	; "RING"
+	spritePiece	-$50, -8, 4, 2, $152+TTL_Shift, 0, 0, 0, 0	; "RING"
 	spritePiece	-$27, -7, 4, 2, TTL_BONU, 0, 0, 0, 0	; "BONU"
-	spritePiece	-$07, -8, 1, 2, $14A, 0, 0, 0, 0	; "S"
+	spritePiece	-$07, -8, 1, 2, $14A+TTL_Shift, 0, 0, 0, 0	; "S"
 	spritePiece	-$0A, -9, 2, 1, TTL_SmOval, 0, 0, 0, 0	; Small oval (upper half)
 	spritePiece	-$0B, -1, 2, 1, TTL_SmOval, 1, 1, 0, 0	; Small oval (lower half)
 	spritePiece	 $28, -$8, 4, 2, -8, 0, 0, 0, 0		; Tally (first four digits)
-	spritePiece	 $48, -8, 1, 2, $170, 0, 0, 0, 0	; Tally (last four digits)
+	spritePiece	 $48, -8, 1, 2, $170+TTL_Shift, 0, 0, 0, 0	; Tally (last four digits)
 TTLCard_Got_RBonus_End
 	even
 
@@ -623,42 +695,42 @@ TTLCard_SSR_SpeStage:	maketitlecard "\TitleCard_SpecialStage",1,3
 TTLCard_SSR_GotAll:	maketitlecard "\TitleCard_GotThemAll",1,3
 
 TTLCard_SSR_Score:	spriteHeader	; Score tally
-	spritePiece	-$50, -8, 4, 2, $14A, 0, 0, 0, 0	; "SCOR"
-	spritePiece	-$30, -8, 1, 2, $162, 0, 0, 0, 0	; "E"
+	spritePiece	-$50, -8, 4, 2, $14A+TTL_Shift, 0, 0, 0, 0	; "SCOR"
+	spritePiece	-$30, -8, 1, 2, $162+TTL_Shift, 0, 0, 0, 0	; "E"
 	spritePiece	-$33, -9, 2, 1, TTL_SmOvalSSR, 0, 0, 0, 0	; Small oval (upper half)
 	spritePiece	-$34, -1, 2, 1, TTL_SmOvalSSR, 1, 1, 0, 0	; Small oval (lower half)
-	spritePiece	 $18, -8, 3, 2, $164, 0, 0, 0, 0	; Tally (first four digits)
-	spritePiece	 $30, -8, 4, 2, $16A, 0, 0, 0, 0	; Tally (last four digits)
+	spritePiece	 $18, -8, 3, 2, $164+TTL_Shift, 0, 0, 0, 0	; Tally (first four digits)
+	spritePiece	 $30, -8, 4, 2, $16A+TTL_Shift, 0, 0, 0, 0	; Tally (last four digits)
 TTLCard_SSR_Score_End
 
 TTLCard_SSR_Ring:	spriteHeader	; Ring Bonus tally
-	spritePiece	-$50, -8, 4, 2, $152, 0, 0, 0, 0	; "RING"
+	spritePiece	-$50, -8, 4, 2, $152+TTL_Shift, 0, 0, 0, 0	; "RING"
 	spritePiece	-$27, -7, 4, 2, TTL_SmOvalSSR-TTL_BonuTiles, 0, 0, 0, 0 ; "BONU"
-	spritePiece	-$07, -8, 1, 2, $14A, 0, 0, 0, 0	; "S"
+	spritePiece	-$07, -8, 1, 2, $14A+TTL_Shift, 0, 0, 0, 0	; "S"
 	spritePiece	-$0A, -9, 2, 1, TTL_SmOvalSSR, 0, 0, 0, 0 ; Small oval (upper half)
 	spritePiece	-$0B, -1, 2, 1, TTL_SmOvalSSR, 1, 1, 0, 0 ; Small oval (lower half)
 	spritePiece	 $28, -8, 4, 2, -8, 0, 0, 0, 0		; Tally (first four digits)
-	spritePiece	 $48, -8, 1, 2, $170, 0, 0, 0, 0	; Tally (last four digits)
+	spritePiece	 $48, -8, 1, 2, $170+TTL_Shift, 0, 0, 0, 0	; Tally (last four digits)
 TTLCard_SSR_Ring_End
 
 TTLCard_SSR_ContSon1:	spriteHeader	; Continue tally with mini Sonic (foot down)
-	spritePiece	-$50, -8, 4, 2, -$2F, 0, 0, 0, 0	; "CONT"
-	spritePiece	-$30, -8, 4, 2, -$27, 0, 0, 0, 0	; "INUE" and small oval (left half)
-	spritePiece	-$10, -8, 1, 2, -$1F, 0, 0, 0, 0	; Small oval (right half)
-	spritePiece	 $40, -8, 2, 3, -$1D, 0, 0, 1, 0	; Mini Sonic (foot down)
+	spritePiece	-$50, -8, 4, 2, -$2F+TTL_Shift, 0, 0, 0, 0	; "CONT"
+	spritePiece	-$30, -8, 4, 2, -$27+TTL_Shift, 0, 0, 0, 0	; "INUE" and small oval (left half)
+	spritePiece	-$10, -8, 1, 2, -$1F+TTL_Shift, 0, 0, 0, 0	; Small oval (right half)
+	spritePiece	 $40, -8, 2, 3, -$1D+TTL_Shift, 0, 0, 1, 0	; Mini Sonic (foot down)
 TTLCard_SSR_ContSon1_End
 
 TTLCard_SSR_ContSon2:	spriteHeader	; Continue tally with mini Sonic (foot up)
-	spritePiece	-$50, -8, 4, 2, -$2F, 0, 0, 0, 0	; "CONT"
-	spritePiece	-$30, -8, 4, 2, -$27, 0, 0, 0, 0	; "INUE" and small oval (left half)
-	spritePiece	-$10, -8, 1, 2, -$1F, 0, 0, 0, 0	; Small oval (right half)
-	spritePiece	 $40, -8, 2, 3, -$17, 0, 0, 1, 0	; Mini Sonic (foot up)
+	spritePiece	-$50, -8, 4, 2, -$2F+TTL_Shift, 0, 0, 0, 0	; "CONT"
+	spritePiece	-$30, -8, 4, 2, -$27+TTL_Shift, 0, 0, 0, 0	; "INUE" and small oval (left half)
+	spritePiece	-$10, -8, 1, 2, -$1F+TTL_Shift, 0, 0, 0, 0	; Small oval (right half)
+	spritePiece	 $40, -8, 2, 3, -$17+TTL_Shift, 0, 0, 1, 0	; Mini Sonic (foot up)
 TTLCard_SSR_ContSon2_End
 
 TTLCard_SSR_Continue:	spriteHeader	; Continue tally without mini Sonic
-	spritePiece	-$50, -8, 4, 2, -$2F, 0, 0, 0, 0	; "CONT"
-	spritePiece	-$30, -8, 4, 2, -$27, 0, 0, 0, 0	; "INUE" and small oval (left half)
-	spritePiece	-$10, -8, 1, 2, -$1F, 0, 0, 0, 0	; Small oval (right half)
+	spritePiece	-$50, -8, 4, 2, -$2F+TTL_Shift, 0, 0, 0, 0	; "CONT"
+	spritePiece	-$30, -8, 4, 2, -$27+TTL_Shift, 0, 0, 0, 0	; "INUE" and small oval (left half)
+	spritePiece	-$10, -8, 1, 2, -$1F+TTL_Shift, 0, 0, 0, 0	; Small oval (right half)
 TTLCard_SSR_Continue_End
 	even
 
@@ -673,5 +745,15 @@ TTLCard_SSR_Continue_End
 ; ---------------------------------------------------------------------------
 Unc_TitleCard:	incbin	"artunc/Title Cards Extended.unc"
 		even
+Unc_TitleFMZ: 	incbin	"artunc/FMZ.unc" 
+Unc_TitleFMZ_End:
+		even
+Unc_Circle: 	incbin	"artunc/Circ.unc" 
+Unc_Circle_End: 
+		even 
+Unc_GotThrough: incbin 	"artunc/GotThrough.unc" 
+Unc_GotThrough_End: 
+		even 
+		
 ; ---------------------------------------------------------------------------
 ; ===========================================================================
