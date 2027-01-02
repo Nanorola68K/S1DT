@@ -541,7 +541,7 @@ ArtTile_Buzz_Bomber_ABZ:	equ $444
 ; Fire Mountain Zone 
 ArtTile_FMZ_Caterkiller:	equ $444 
 ArtTile_FMZ_Fireball:		equ $9400/$20  
-ArtTile_RockFMZ: 		equ $37A
+ArtTile_RockFMZ: 		equ $4CC
 
 ; Select Screen 
 ArtTile_SelectSon: 		equ $AC
@@ -581,16 +581,11 @@ ArtTile_Spring_Vertical:	equ $533
 ArtTile_Shield:			equ $541
 ArtTile_Invincibility:		equ $55C
 ArtTile_Game_Over:		equ $55E
-
-; Title Card 
-ArtTile_Title_Card:		equ $580	; results card 
-ArtTile_Level_Card:		equ $51E	; level card 
-
+ArtTile_Title_Card:		equ $580
 ArtTile_Animal_1:		equ $580
-
 ArtTile_Animal_2:		equ $592
 ArtTile_Explosion:		equ $5A0
-ArtTile_FireExplosion: 		equ $3B8
+ArtTile_FireExplosion: 		equ $3E3 
 ArtTile_Monitor:		equ $680
 ArtTile_HUD:			equ $6CA
 MapOff_HUDCentis:		equ -6
